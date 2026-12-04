@@ -264,7 +264,7 @@ const L = {
     rvSearch: 'ค้นหาชื่อครู', rvTopic: 'หัวข้อ', rvAllTopics: 'ทุกหัวข้อ', rvStatus: 'สถานะ', rvAll: 'ทั้งหมด', rvEmpty: 'ไม่มีงานตรงกับตัวกรองนี้', rvClear: 'ล้างตัวกรอง',
     rvPick: 'เลือกงานจากรายการเพื่อดูรายละเอียดและตรวจงาน', rvRefresh: 'โหลดใหม่', rvUpdated: 'อัปเดต ', rvFiles: ' ไฟล์', rvNone: 'ยังไม่มีใครส่งงาน', rvGoRoster: 'ดูรายชื่อ',
     audPeople: 'เลือกรายบุคคล', audGroups: 'งานกลุ่ม (ส่งชิ้นเดียวนับทั้งกลุ่ม)', whoPeople: (n) => `มอบหมายรายบุคคล ${n} คน`, whoGroups: (n) => `งานกลุ่ม ${n} กลุ่ม`,
-    myGroup: 'กลุ่มของคุณ: ', notAssigned: 'ไม่ได้มอบหมายให้คุณ', groupSent: 'กลุ่มของคุณส่งแล้ว ✓', asSearch: 'ค้นหาชื่อครู', asPickAll: 'เลือกทุกคนที่แสดง', asNone: 'ล้าง',
+    hiddenNote: 'รายละเอียดและงานที่ส่งในหัวข้อนี้ เห็นเฉพาะผู้ได้รับมอบหมายและผู้บริหาร', myGroup: 'กลุ่มของคุณ: ', notAssigned: 'ไม่ได้มอบหมายให้คุณ', groupSent: 'กลุ่มของคุณส่งแล้ว ✓', asSearch: 'ค้นหาชื่อครู', asPickAll: 'เลือกทุกคนที่แสดง', asNone: 'ล้าง',
     asCount: (n) => `เลือกแล้ว ${n} คน`, asAddGroup: '+ เพิ่มกลุ่ม', asGroupName: 'ชื่อกลุ่ม', asEditing: (g) => `กำลังเลือกสมาชิกของ "${g}" (คนที่อยู่กลุ่มอื่นจะย้ายมากลุ่มนี้)`, asInGroup: 'อยู่กลุ่ม ',
     asDelGroup: 'ลบกลุ่ม', asLoading: 'กำลังโหลดรายชื่อครู…', groupWord: 'กลุ่ม ', rSumG: (a, b, c, n) => `ยังไม่ส่ง ${a} · รอตรวจ ${b} · ตรวจแล้ว ${c} (จาก ${n} กลุ่ม)`,
     addCal: '+ ปฏิทินของฉัน', icsDesc: 'ส่งงานที่เว็บส่งงานครู',
@@ -300,7 +300,7 @@ const L = {
     rvSearch: 'Search teacher', rvTopic: 'Topic', rvAllTopics: 'All topics', rvStatus: 'Status', rvAll: 'All', rvEmpty: 'No work matches these filters', rvClear: 'Clear filters',
     rvPick: 'Pick a submission to see details and review it', rvRefresh: 'Reload', rvUpdated: 'Updated ', rvFiles: ' files', rvNone: 'No submissions yet', rvGoRoster: 'See roster',
     audPeople: 'Pick individuals', audGroups: 'Group work (one submission per group)', whoPeople: (n) => `Assigned to ${n} people`, whoGroups: (n) => `Group work · ${n} groups`,
-    myGroup: 'Your group: ', notAssigned: 'Not assigned to you', groupSent: 'Your group has sent ✓', asSearch: 'Search teacher', asPickAll: 'Select all shown', asNone: 'Clear',
+    hiddenNote: 'Details and submissions are visible only to assigned teachers and administrators', myGroup: 'Your group: ', notAssigned: 'Not assigned to you', groupSent: 'Your group has sent ✓', asSearch: 'Search teacher', asPickAll: 'Select all shown', asNone: 'Clear',
     asCount: (n) => `${n} selected`, asAddGroup: '+ Add group', asGroupName: 'Group name', asEditing: (g) => `Choosing members of "${g}" (people in another group move here)`, asInGroup: 'In group ',
     asDelGroup: 'Delete group', asLoading: 'Loading teachers…', groupWord: 'Group ', rSumG: (a, b, c, n) => `Not sent ${a} · Awaiting ${b} · Checked ${c} (of ${n} groups)`,
     addCal: '+ My calendar', icsDesc: 'Submit on the Teacher Submissions site',
@@ -454,7 +454,7 @@ function renderTopic() {
   const admin = S.user.role === 'admin' ? `<button class="btn ghost" id="toggleTopic">${esc(t.status === 'open' ? T('closeTopic') : T('reopen'))}</button>` : '';
   $('#topicCard').innerHTML = `<div class="card topic">
     <div class="meta">${esc(whoText(t))} · ${esc(t.due ? T('due') + dueText(t.due) : T('noDue'))}</div>
-    <h1>${esc(t.title)}</h1>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}
+    <h1>${esc(t.title)}</h1>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}${t.hidden ? `<p style="color:var(--muted);font-size:14px">🔒 ${esc(T('hiddenNote'))}</p>` : ''}
     ${t.myGroup ? `<div class="pill" style="display:inline-block;margin-top:8px;white-space:normal;background:#E3ECF8;color:#1E4C8A">${esc(T('myGroup') + t.myGroup.name + ' · ' + t.myGroup.members.join(', '))}</div>` : ''}
     <div class="row" style="margin-top:12px">${action}${t.iSent ? `<span class="pill ok">${esc(t.myGroup ? T('groupSent') : T('youSent'))}</span>` : ''}${t.due && t.status === 'open' && t.mustSend ? `<button class="btn ghost" id="icsBtn">${esc(T('addCal'))}</button>` : ''}${admin}</div></div>`;
 }
@@ -472,6 +472,7 @@ async function loadFeed() {
   if (S.tab === 'review') return loadReview(true);
   const box = S.tab === 'mine' ? $('#mineView') : $('#posts');
   if (S.tab === 'feed' && !S.topicId) { box.innerHTML = ''; return; }
+  if (S.tab === 'feed' && topic() && topic().hidden) { box.innerHTML = ''; return; }
   box.innerHTML = `<div class="empty">${esc(T('loading'))}</div>`;
   try {
     S.posts = await run('feed', S.token, S.topicId, S.tab === 'mine');
