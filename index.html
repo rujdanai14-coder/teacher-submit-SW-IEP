@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ส่งงานครู · โรงเรียนสารสาสน์วิเทศศึกษา</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7EC;--card:#FFFFFF;--ink:#2A1E16;--muted:#6B5A4E;--red:#B3261E;--redSoft:#FBE7E4;--gold:#E0A82E;--goldSoft:#FDF1D6;--navy:#1E4C8A;--green:#2F7D5B;--line:#EFE2D2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 'Kanit',Tahoma,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:16px 12px 110px;display:flex;flex-direction:column;gap:14px}
+.hide{display:none!important}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:44px;height:46px;border-radius:10px;object-fit:cover}
+.top .t{flex:1;line-height:1.2}.top .t b{display:block;font-weight:600;font-size:20px;color:var(--red)}.top .t span{font-size:13px;color:var(--muted)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:500;flex:none;font-size:14px}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 6px;scroll-snap-type:x mandatory}
+.story{border:0;background:none;padding:0;width:80px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start}
+.ring{width:66px;height:66px;border-radius:50%;padding:4px}
+.ring span{width:100%;height:100%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.story.on .ring{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.story small{font-size:12px;line-height:1.25;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card{background:var(--card);border-radius:22px;padding:16px 18px}
+.topic h1{margin:0;font-size:20px;font-weight:500;line-height:1.3}
+.topic .meta{font-size:13px;color:var(--muted)}
+.topic p{margin:6px 0 0;white-space:pre-line;color:#3D3029}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:0 18px;min-height:44px;font-weight:500;background:var(--red);color:#fff}
+.btn.ghost{background:#fff;color:var(--red);box-shadow:inset 0 0 0 1.5px #F0C4BD}
+.btn.navy{background:var(--navy)}
+.btn:disabled{opacity:.55}
+.pill{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--goldSoft);color:#6B4A00;white-space:nowrap}
+.pill.ok{background:#DDF0E5;color:#1F5C40}
+.post{background:var(--card);border-radius:24px;overflow:hidden}
+.post .head{display:flex;align-items:center;gap:10px;padding:14px 16px}
+.post .head .who{flex:1;line-height:1.3}.post .head .who b{font-weight:500}.post .head .who small{display:block;font-size:12px;color:var(--muted)}
+.ava{width:40px;height:40px;border-radius:50%;background:var(--goldSoft);display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;flex:none}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#F3E6D6}
+.gallery button{flex:0 0 100%;aspect-ratio:4/3;border:0;padding:0;background:#EBDCCB;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.post .body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.text{white-space:pre-line}
+.files{display:flex;flex-direction:column;gap:6px}
+.file{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--bg);border-radius:12px;padding:8px 12px;border:0;text-align:left;width:100%}
+.file span:first-of-type{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon{width:22px;height:22px;flex:none}
+.like{border:0;background:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0}
+.cm{font-size:15px}.cm b{font-weight:500}.cm.admin b{color:var(--green)}
+.cm .x{border:0;background:none;color:var(--muted);font-size:12px;padding:0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #F0C4BD;background:#FFF8F5;color:#8C2A1A;border-radius:99px;padding:0 14px;min-height:40px;font-size:14px}
+.say{display:flex;gap:8px}
+.say input{flex:1;border:0;background:var(--bg);border-radius:99px;padding:0 16px;min-height:44px;font-size:16px}
+.say button{border:0;background:none;color:var(--red);font-weight:500;padding:0 8px;min-height:44px}
+.admin-bar{display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
+.admin-bar button{border:0;border-radius:99px;min-height:40px;padding:0 14px;font-size:14px;background:var(--bg)}
+.admin-bar .chk{background:#DDF0E5;color:#1F5C40}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(536px,calc(100% - 24px));background:var(--ink);border-radius:99px;display:flex;justify-content:space-around;padding:6px;z-index:5}
+.nav button{border:0;background:none;color:#F3E3DC;border-radius:99px;padding:0 12px;min-height:44px;font-size:14px}
+.nav button.on{background:var(--red);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.sheet{position:fixed;inset:0;background:#2A1E16B3;z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet .panel{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:20px 18px 28px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:20px;font-weight:500}
+label{font-size:14px;font-weight:500}
+.field{width:100%;border:1px solid var(--line);background:#FFFBF5;border-radius:14px;padding:10px 14px;font-size:16px;min-height:44px}
+textarea.field{min-height:140px;resize:vertical}
+.drop{border:2px dashed #E3CDB4;background:#FFFBF5;border-radius:16px;padding:18px;text-align:center;color:var(--navy);font-weight:500}
+.up{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.bar{height:6px;background:#F1E4D3;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy);width:0}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login .card{width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px;text-align:center;padding:28px 24px}
+.login img{width:96px;height:100px;margin:0 auto;border-radius:16px;object-fit:cover}
+.login h1{margin:0;font-size:24px;font-weight:600;color:var(--red)}
+.pin{font-size:28px;letter-spacing:12px;text-align:center}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.ros{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ros span:nth-child(2){flex:1}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.lightbox{position:fixed;inset:0;background:#111;z-index:20;display:flex;align-items:center;justify-content:center}
+.lightbox img{max-width:100%;max-height:100%}
+.lightbox button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:14px;z-index:30}
+.top .langBtn{min-height:36px;font-size:13px;padding:0 10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nav{overflow-x:auto;justify-content:space-between}
+.nav button{padding:0 9px;font-size:13px;white-space:nowrap;flex:none}
+.wrap.wide{max-width:1180px}
+.rv-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.rv-card{border:0;background:#fff;border-radius:18px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.rv-card.on{box-shadow:inset 0 0 0 2px var(--red)}
+.rv-card small{color:var(--muted);font-size:13px}.rv-card b{font-size:28px;font-weight:600;line-height:1.2}
+.rv-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.rv-bar label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.rv-body{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.rv-list{flex:999 1 480px;min-width:0;background:#fff;border-radius:22px;padding:8px}
+.rv-row{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:10px 12px;border-radius:14px}
+.rv-row.on{background:var(--goldSoft)}
+.rv-row .w{flex:1;min-width:0;line-height:1.35}.rv-row .w b{font-weight:500;display:block}.rv-row .w small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-side{flex:1 1 360px;min-width:0}
+.rv-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rv-h h2{margin:0;font-size:22px;font-weight:500}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;border:0;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1.5px #F0C4BD;padding:0}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--red);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 0 0 2px var(--bg)}
+.ntf{display:flex;gap:12px;align-items:flex-start;padding:12px 8px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;width:100%;border-radius:0}
+.ntf .ic{width:40px;height:40px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px}
+.ntf .tx{flex:1;font-size:15px;line-height:1.45}.ntf .tx small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ntf.new{background:#FFF8F5}.ntf.new .tx{font-weight:400}
+.ntf .nd{width:9px;height:9px;border-radius:50%;background:var(--red);margin-top:8px;flex:none}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-weight:500;font-size:19px}
+.cal-h button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:20px;line-height:1}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .wd{font-size:12px;color:var(--muted);padding:2px 0 6px}
+.cal .d{border:0;background:none;border-radius:14px;min-height:50px;display:flex;flex-direction:column;align-items:center;padding:4px 0;gap:3px;font-size:15px}
+.cal .d span{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cal .d.today span{background:var(--red);color:#fff;font-weight:500}
+.cal .d.sel{background:var(--goldSoft)}
+.cal .d.has span{font-weight:500}
+.cal .d i{display:flex;gap:3px;height:6px}.cal .d i b{width:6px;height:6px;border-radius:50%}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.cal-legend span{display:flex;align-items:center;gap:5px}.cal-legend b{width:8px;height:8px;border-radius:50%}
+.cal-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.cal-list h3{margin:4px 0 0;font-size:15px;font-weight:500}
+.cal-item{display:flex;gap:12px;align-items:center;border:0;background:var(--bg);border-radius:16px;padding:10px 12px;text-align:left;width:100%}
+.cal-item .dt{width:48px;flex:none;text-align:center;line-height:1.15;background:#fff;border-radius:12px;padding:6px 0}
+.cal-item .dt b{display:block;font-size:19px;font-weight:600;color:var(--red)}.cal-item .dt small{font-size:11px;color:var(--muted)}
+.cal-item .tt{flex:1;line-height:1.35}.cal-item .tt small{display:block;font-size:12px;color:var(--muted)}
+.pill.bad{background:var(--redSoft);color:#8C2A1A}
+.pill.mute{background:#EEE6DC;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login">
+  <div class="card">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADIAMADASIAAhEBAxEB/8QAHAAAAQQDAQAAAAAAAAAAAAAABAMFBgcAAQII/8QAUxAAAQMDAQQGBAcLBg0FAAAAAQIDBAAFESEGEjFBBxMiUWFxFIGR0RUjMkKhsbMWJENSYmNyc5KywTM0U4KT0ggXJjdHVFeDhJTC4fElVqKj8P/EABsBAAIDAQEBAAAAAAAAAAAAAAQFAAMGAQIH/8QAOxEAAQMCAwIKCAYDAQEAAAAAAQACAwQRBRIhMVEGEyJBYXGBkbHwFRYzUqHB0eEUIzI0QqJTkvEkYv/aAAwDAQACEQMRAD8A881grAK7SnWr0rWkppVKaxKaVSjNSyi5SnypVKB4e2vSvwhZdm9kNkVNbDxb5PucNoBtlhsOLVuZKiSNeFdC+zsdnoRcA7yGPdWfdj1iRxf9gPFN24Q5wBDl5sSkd49tKpQO8e2vRv3QXDl0MbvmGf7tb+6G4j/Q+kf2P92vB4QD3B/sF79Cv974LzqlA7xXYbHePbXoX7pLiD/mjQP7H+7WvumuX+yhsefVf3a56wD3P7Bd9Cv974Lz6Gx3/TWw2D3Vf6tqLgBn/Fa0D/uv7tcHay4j/Rg0P7H3VPWEf4/7BT0K73vgqE6seFaLY8KvlW19wB/zZND+x91cK2xn/wCzdkHxDPuqesA/x/2CnoV3vfBUOWx3j21ypsY4j21eytsp3Po7jj+qz7qTO2U3n0fxx/VZ91T1gH+P+wU9Cu9/4KiSgd49tJqSnvHtq9ztlJ57Axh/UZ91cHbF/X/ION+wz7q76wj3P7BT0K73/gqHUlPePbSSgO8e2r3d2xfI02EjfsNe6hTtPJecS2nYZgqWQAAhrP1V31g/+B/sFPQp9/4KjikHgRSak1cPSzbWItmQtuMy2VOx3EFLKUKCVoWrBwPL2VUik03oasVUXGAWSyqp+IfkvdCqGK1Syk+FJKFFodbSmlUprSE0shNRRbQil0IzWkIohtGorqi9IQU/efRgTr97pH/0rq2yyOrGnKqmg6QOi8n+hR9kureBBbr5hWD809viVr2kiNqAcaA0OKFcbGeVHvYJpi2hv8DZ6N181zBIJQ2n5SscT4AcydBQjWFxytGqLjudAlHW6QcbGMAZqn9oP8IYtPlu0xIq+QDiFOa+YIz6hQ9u/wAIlwuhF1sLe585cRwpWn+ov3ijPRs9r2Rv4ObdruuL921W482ByFIFtOugqFOdLFuuUu2M2Yh5Mp4NvJeQUONg8CB5+3lwqaNrKjrjgaFlhfFYPFroZzS02cLJhvDr1tvUdhMhTzLym0qStCRjfbK9CByxii1tJzwoPavs7Q248fjY+n/DqoK53dcJwDqlMvIJ7RJLMlOdMn8GscO401xKlY2oyRWGg03oOmkcY8ztU5Ljg8BQ646dcilDcmlyerQ4lTZhtzN7dI3AUkrBH5JB9lduqbS2lbjraArgVKAz5ZpbJE6N2V4V7XBwuE3uRx3UMtkcKcHADzzQ7gFeF6QS2kJHAVqEE+nx9PwifrpR2uYYxOj/AKxP113mXEx9NKc2lr/gvsFVS60VdnTKN61tjHAQvsVVTS0a1vcCP/m7SstintuwIJSaSUKLWikFppylqxCaIQmuEJohtNdUXbaKJabrhtFFtI1ri6vQEbSD0YDuaR9k5VulWGxpVRM5TC6Mcf0KPs11bC1Hc9VfMK0/mnt8SthGLxtSKlgqxnGtefOm67PyIEZzrCPhN90qx81hte4hA8MhSj3k1fbiiFZPfmvOHSwVxpQtExCkOQ3XFRlkYS6wtW8CPI6EVbhrgHnen+DQtfUAHcfBS3oR2WssbZhu6Bll+4SFr615SQoowSAkdwxj21JdrNirRtPEU3LjNpeA+LkISAts+B5jw4V592a2vvWxz63LRM3G3Dlxhwb7a/MfxGDVp7O9ONpuW7HvcdVrkHTrUErYUfrT68jxqyqpJ+NMzDfxXarD54H5hr0hQOLs67svtzFhrHF9s6cMhWNPA5BHn4VfjJ1T4io/M2Zsd+u8TaHPpDzQBadaeO4oDgcDQ1IGj8YAKFrKjji0naBYoKeUyOzHamba0Z2htx/OR/sFUndkzltKTCditFSSlRfY6zHiNRg0vtanF+txP9Kx9gqlpCcpphjD3Mqg5u0AJbRgGKx6VDoy/QZbsL4WgTJcyA7BilktjdURvJbSlOmCRujOcFXEgkVLdhpidp9nn7WbJDiyEMJeQ4Vdet5oaEFSkjUHiABimt2Awypa2mkNrPa30JAORqDnwIqQ9FzrD22c0RnEORFuyw0pPBaCc6eFFUddxsjBbntrqdR1dC8VEIDHdXgo2+x8BzW4YyiO8SltOp3Vj5o8COA8DSs+PPgbq37VN6tQyFJSknHfu5z9FSG4zHYk5z0chKkKICiASPEUyyZAQVPSHFOuk5ypWaYTYJDLIZLkX5gg2V72tDbXTP6fGeVupLgX+KttQV7CK7bcSxc4bLiSlbqgpI54BGSRy4ihrptMiOhS3HSlCRnGTrTfs718u7JuElJS46tISk/g0Z0HnzPiaT1+Hw0jL5ySdgRtPUPmOywXfS927akeEL7JVVA4irh6V+1bgPCH9kqqlcRWkwH9r2lIsU9v2BN7iKHWnjRziaGWnjTpLVptNFNppFsUW0moolWkUY0jJFItIo1hGoqLqvFGkboyH5pH2a6tVZ7FVUkYa6NB+Zb/AHHKtB3RPGvl1YfzO/xK2UI5DUM+rXjUR2lsFh23hriyi1I6pRSHGVgrZV5jgfA1Jn1ZODXnuzbXJ2Q6TJokOblunltp4k6NrCQEr/gfOuU0DpGuew6t2JjDE9wc5n8dUFtR0LXq1KW9aXBcY41CB2XQPLgfVVeyIsmK6pmSytpxOikLSQR6jXr0rQ6kKBBBGQRwNRfbPZa3323uuSWG+uaQVtvbo3gRyzzB7qNpcUfcMkF+lGU+JPaQJNQqX6N9sJWz9y9HW8tUJw9tonIH5Q7qv2NIDikLSeNea7rARbtrJNviAqw71CEjU7x0x6jXoW1pW0ywhfFKUg+eKmKsaHNeNpVeJNa2XkqGr28kX/bWPAehstJZW0QtCyScMnv86m0lzAxrrVO2ckdI4PDtN/ZVbr5yBnNHcKI2x1gDRYZR81m8Gkc+nu431KQWrOtZbrq5YLhHukdBWuMvfKB89B0UPYforheKQXqDrSCOQxvD27QmjmhwyldP7TRLtJfdjuD5ZJQflJGdD5eNMm0KZr8EvQJLaVhxKVBachKToVe3Htoe7bONy3vSY7q4z/ELbHPv/wDFG7NWi5zpC7e+4286ttRbJGjwA1Se44rW0+LR1DOLvlcfFKJKJ0ZzjUBMUPZ3q3BImvrlPZyCrRIPgKfbcncmsEaYWn66SUpUZKkuHeZR+EJGUcsK99LwVffrP6Y+us1VsmbIRPt87Eyicxzbs2IPpP7cEjwh/ZKqrHUVanSSMxSPyYf2SqrF1FbPAP2g6ys3int+wJtdTQriacHU0I6niadpauGhRbSaHbFFsjWouIllNHsJ1FCsp0o9hOoqL0rn4I6NR+ab/cXVlyOGarVzCU9G+P6Jv9xdWJPdS1GddUrdShJUT3Dma+XVQzS287StlDpGCgnldod1ecJ/R9tRtVe7hLatohxw4Up9NVuFzGmg10041ccnbrZxDziU7VSlJSogH0NnXXyoc7dbOf8AuSSfOKz7qbU2G1UAOQt16VdDivE3yXF+hVjb7j0kbBsphLgSJcNsYbQpn0lCR3JUkhQHgaVl7fbcXxIjRbDKS5nT73LTaTyJ3uOPE48KlW2fSHAtlkMq0XhUiT1qU7rkVojB8qr9XTNez+Hi/wDKIplBg1VKONDY777n6fNCzcIIInZXR678v3t8FINiOjZ21zvhq+uh+4ElSWwd5LZPEk81VYSVgLTg6Z4VTSumO+HXron/ACjdJq6Yr7qeviDA4+jI0qqXgxXzPzvey/X9kI/hBC8lzg6/V90RaTjpFyeSm/sqtlb+eB5V5+f2pdj303dhKY7xKSlCgFAYRu8+/jTuOl2/4xvxT/w6PdTXHsBqKypEsbmgWA1O7sS7DMUighyOB2nYFcSlAc80ktYqoVdLd/Pzon/LorTfSrfHX20qcihJWkHDCOGdeVJTwUrB/Jnf9kxGNwH+Lu77q11qznurUa7y7LJanQG2lymFFTaXSQkkpI1x50hM2isrUh1tmahxtKyEqyjtDOhoNe0lozn0lPtRQTMIqWODmkXHT9kYauMixB7k0N2V2S+mXdX1SHwreCODaD4Dv8TT/b9JbA/LT9dAu7QW15taGX09bukoGUaq5CjIBHprPd1ifroWvhmjf+ebkq2F7XDkCwSPSJqwR+RE+yVVbvJ41ZHSActn9XE+zVVePJ41r8A/aDrKzuKe37Am15NBuppweFBOjjTtLCkmhRjNCNUYzUUCNZHjTgwNRQLA4U4RxqKi6rik6J6Of1SP3F1P5bgLRSoApIwQdcioBL4dHX6lv9xdTmUdMZ0r5ZWfr7/Era0/swmJ6z23JPwfDHkyn3UGu028Z+8Yg/3KfdTq7gE5JoF9xIyc0LdXpsnQ7bEjOSH4sVLTeN5XUpIGTjJ04UKuDbzjdiRfPqk+6pTZoDMyFdJkwJMSPGWkhQyFLWkpA+kn2VXljfLJftynC56IpKUqVxKSkEUc6je2nbUHYT/xUtmBkMY5k6Kt8FR/mkf1NJ91cotUBboHocc5/NJ91YVnXWlGHPjUedCXVyp63NtP7dqQ62haCtHZUkEaN91Wd8GQgB96R/7Me6qwsq87fZIHy06H9XT1etudpLG4tMiBCSjfwnKN7I5HIPMfUa1/CaB81cGsP8R80s4OwOlpyGbblTNVthf6qx/Zj3Un8Gw/9WZ/sxUVsG3F+u0xTTluhdX1PWBQBTqc7uuT3GhLxtxtHZ17sqFBQScaJJ8tc6jH8azv4GXPxdxfrTtlM97ixu0KZG3xc/zZn9gVyq3xTj72Z/YFQ6y7a7Q3ae0z6FCDJSHFrwU9gkjQ546U9bRXS/w8vWyDHeioRvLUo5UnA100/jXl1I9sgiJF+teOJdnyX1TguEy2oKSy0McwkURAP34z4LT9dRTZvaW83zL0qJHREIIS4gYJPgO6pRblffbOfxx9dVTRGJxY46qlwsbLW3hyn/dxPs1VAHhU923OUn9XE+zVUEf51ucA/aDrKy2Ke37E3PCgXRR71BO07S1DtUazQLRoxk1FwJwY5U4R+VNzJo9hWtRdVx3Dsjo8/Ut/uLqYyHMaVC7mrCej3wYb/cXUqfcJJFfLKz9ff4lban9mEO+vXU03SHNTRMl0cM02PuAkmhlehNp9sV2fZF+A3HcAS6ZTzyeC0dlISPEEjQ4qLbJtOOIfmPKAcfUD1ecltIGEg+OB9NWPcLfBhbJsXERA/KkvKaPXHebSEq47nAnQcc8KgUV9bl/nKcWVqLbOVHiezT+qZKKFmc7tm7mQELmGZ2UJ0UrWtsKPXo7sik1KzW46vj0Z17QpCjlUVkJ+7oE/jD9ypX0hwg/ZeuA1CSk+YO8Po3qidkP+XIP5X/RVj3WMJ1qksEFR3N8DvI1+rNbDhJJxeJsd0DxKW8GZMkTXdP0UA2Dm7zkZCicgqYP7yf8Aqp06UGeqgx3CBhYSnx3sqx9GfZUN2fkLt90ebAJWg76AOJUg5+kZqS7WTnNor9DjsAKZiIElbakntDA0IPPdA9poaSC1UJtgstKPyagvOz66IfYmcA3HBV2mnVMEH8VY3h9KT7alW2VyXB2bU20cPSvi0449rsj6N72VXdqWq3XqXDSonIJR4qSd5J9ePpqT3GanaC+WpholUdpsSSPV2ff6681EAE4qDsAv2jZ56FTOzJM53b57VIbNCTAtrDA06tAFOME/fbP6afrpEdlIFKQj9+M/pp+us65xJuUAudtFZ3h+aifZqqEP86me2RwpX6qH9mqoU+a3uA/tB1lZjFfb9iCfoF7nRrxoF2naWFCtGjGTQDaqMaVUXAnFk8M0ewrhrTYyrgKOYXUXVcV2eT6HsBIB7AaZRnuJSsfXUplOY1quIs5d82FisskGdZ3cJGdcb2+2fblNTGDeGbxbWJrKtHE6jmk8wfXXzCvicyUtdzEj4ra0rg6JpC6kOd1AuK45FKOvcdaKgWCXd2VvQnIjyWiA8FSA2ponhvAjnyNURQvlOWMXKte9rBdxsj74onYS2jvlvfXVbxju3yZ4ttfu1aG0cVlrZq3W1E+KuQy4489uObyUlWuAedVx8FORrg7IMyEW1IQnK391WUjGeBrU11LK6jaxrbkAJVTzMEznE6G6OI7BUSAkcSTwrhhXx7eDxUKy5yFzJNtiRrk2zbmkb0gsSAkJeJ1U4dCQE4xy46ULHlRHrrIVbsqgh7DC8YCxplQHIE5IrPVFGYWBx26fHd1c6ZMlDzYKsLLptvrpr/0VaDawlSSeHPxqFfchc7FtaiVNEcIWpIHVubx7TeRy7ql50HGm/CuRr60FpuMo+aW4GxzKazhY3KqXbGIuzbRFxrKTvbyVDvB92PbUi2PQuW/Kuj533Xl4Uo/OPFR9pPspXpDtD870SRGYW85vbpCRnXhr9Hsp5sdsFut7EfTKEjPiedC1VYHUjQDqdvYtHUTZ2NHOoBtjDXar2Hmsp17J8uH0EVIdim3Ja5Fyf1ccIQDjGiRy9f1Utt7anJsdh+Oyt1wKCcITk/8A7B+inWwwRbLYywRhSUje8+dSoqw+kaL6nb2KVMwfG0Dbz9iclnSuoC96eyPywfpoV13lmnTZSEJlxDrx3I7QKnFnglIBKj6kgmk4F9AgCbJu26V1U59gnVsRWyPENHP11C3lcadr9eje7tNmjRDz63AO7PAeofXTI8vnX0TB4jHStB59VlcRfmnPQhnj3UE6eNEvK40G6qmqAQjZotpWtAtKGQDnHhUxfhbG21phTk28zFOthY3UNsj1DtH20NU1bILZgddyLosPnrCRAL22pnaVRzK6d7PaLFfloagR72wXDuIedQFtb3cVAaU0SWPQpbkcqC9w4zXinro53Fjbg9K91mHT0nthZPuz16XZpofCesaWnq3ms/yiDxHnzFStMz4CkenxFl60TO25gfyZ/Hx+8PXVeNOeNP1jvi7eSw6kvRHD2m86g/jJ7j9dLcXwvjxxsY5XON/3CIw6u4o8W/Z4KwPSkPJC0KSpKhkEHQikXnnkBao/VqUtstrQ4opSscska5HKo+jrLWkSraTKtjhyWk8Wzz3Ry/R9lOEa4MzGQ8w6FoPMfVWKs+F2ZvMtIbPFjsTe/CnL4sNeqW57qGXbpeClMdpKuSlSFrA8cY1p8U5k1zvZNXnFKn3lV+Gi3JviWaKxHS0tptwjUqWkEqPMk9+acYyUocQEgAA8BXGa20vDqfOgC4k3KvWbYLKr82DwStj7E0irHfXW16v/AF88NHI/2JpEqzTbGvbjqCFovZ9q6UQRiuNBXC1YFIrexnWlKJJSrjgxQzjtJuPd1L2+2P3F1IAUEHJyBqcccZ7uZOAOZFe2sJK4Sk4kR64PhtsHGQCcE4ycDQcSeAA1Jpbau8t2eArZ62qBlPDdlOJOerTnJRkaE5AKiOYCRonXd42lYsrRt1lKXJigQqQgndbyMHdPfjQr4ngkAamGhPV7yiorcUcqWef/AGrQ4ThRmIkf+nx6ksrq0RDK3auClLLYQngO/nQjyuNLOueqi7VZGrlCn3CVNTEhwUb7q93eURyAHmQPXWxkkZCzM7QBZ2ON8z8rdSUwuqoR1WaNen2AndQq5q8SEJz6sUK+5bnGCuK9K63eA6t1tOMczvA/wqiOuY9waAdehGz4RUwxmV40CbUKpyuwWEQQriIqCPI5NNTCVOrS2jG8ohIycampZf8AZ2e1PSlwMbrLTaOzIQvRKQD8knxoXFJGtcwE70/4Huax0znm1wB8U4XmZaI1vtLUs3huSIid5MKZ1bakgkAlJT2SQMnBNDxNo4kRSGouyiXd8BSS+444tY78+6mvadXpN/8ARweyyhuOPDCQD9Oakt82kgQjGs8yzNzDEjto9IbfXHdzu53SUHCgM4GQT40ntyRe5v0rUVOGsBLo48xvrcru5mJJtjM9Nuetb7i1IMdwEZxjVOcEp1444im1pzhXDF72Zae+OslxQrnvTOtI9S007Mp2bu+BbrgYzx/AyR1ZJ8DkpPtFHUdcKduSQEjftt8VkcTwOoc8ysZYbvuurZdX7esqaIKFfLbV8lY8ffTwgx5qzJtzvoso6rbVqF/pD53mNfOo/Mtky2rw80rd47wHKk2XykgpUQQdCDV9TQ09e3jIjyt/1CUwVc1Ickg087FKW7kUqDUtv0d46DJyhf6KuflxokO+NMTF4K0FuUkPNq0OQDnzHOl21pSMxJG6n+idypHqPFP0islWYZLTnlC3h3/VPqerjmF2FO/XZ51004OsT500qm7gHXJUyTwKjlB8lDSlESSlQJOlLSxw2olHbWr/AMoHdfwrH2JpBT2lB3y4t3S4+kNMvoUpxClFeMYSgprlHWPHCQT345efdTPFHNklDmm+iGpmlrLFEOyNKSR1j69xtBUfD66LZtSQ2l+W8llk8FKO6D5aZV/VB8xSUnaKHByzbWOsWPwjiBjPeEaj1qKj5ULDTPkOVouVY97Wi5KLat0eEymXcnkNtkZSCM7/AOinIKvPRPieFNN22nemtriwEmNFVgLVnKnAOG8cDOOQACRyHOmqZKfnPqflvLdWo5O8onJ8SeNDqcJOAMk6ACtTQ4GG8ufu+qS1WKfxh7/otHdbBCRqdSTxJ8aHccBOpx/CniPs3MeY9KmON2+IOL0hW6PUKElXbZC2goR6ZdXRxWkbjefDPupo/EIY+THrbds79iHp8Lqqk3ARO0V0sey6o8OPaDcJC2UvLfcUQntchj6ajk7aKFLjJddtEyAhaikPQ5CkBR5jUYPlWP7VWxK1KbszhzycmLI9g4U0X6/u3iCGhHYisMOpcDbQ+USCMqJ1P/elEcbnkZwb77/da1lE2JgDorW57rjaC6NS4lvbjocKGVOAuvHLhzjQkcveaBYXqaTWlciP1bYyoLSsDPhg/wAKVTEfYytaQEd4Wk/xphT5WOaFRiQDaWWIHp+aSSqj7W8y1cIy5JV1CHEqXujJwD3c6bEqpVKqcuaHNLTzrCMeWODhtClsK2+lbQNvmZGktOv7yltr1IJyTunUaZrVtvC2trDtAYfpjcSR6Y6yRnLYWPqyKabFOZhSlreKkb7S2kuJTvFsqGM456ZHroiPClNPB23zG3F/NUw7ur9hwazlRTmF9jqLbV9NwrHI6ynLZnAPKkV2tT9y2hQJEmXcLVHQJqHFJJkLbdIKWieJJPDPAZNCTdmoq7vtQUv/AAfb7QsbhUC4MqWEpRx3jzOdfk02Srjc0uxhcQ+vqH+vO+ShbiuGq+J0GAeQ4VIoW2cBclAWyuOJtz9KnFwBaNzcKQBpqEnXUc6Gu4AW108/NEZaiJoMRuOjVNpvF72SnuWmU6iQlopJYWrrG1AjIKTxGQfCnOLcrFe/kOG2S1fMdOW1HwV78edc7MNGPtQ1OnXFmRd5Dqnkb5LhDQCu2FAEb5xoDwGTxxTZCstud2fcvMx6UrrLgqO6pgp3YaTqHFpIyoEngMcONS1nZmmx01HSqZ2U1SMs7dbbRv6k8SoMu3n49o7h1StOqVCkm5GCClRB7waZLNdb7bbW9PjBxy1tOJacLqN5jeVwGDwJ8NadmNorFcv55Hdtrx4usfGNnzTxH00ezEJGjLO3MN4+YWfquDUjTnpXX89/inBq4rQCDnXjjn5jga6S+0r+TCmj+aOP/idPZikUWpUob9umw56TwDTgC/2Tg/RSD0KdHOHochH6SDiqZKSgn1jdlPnmKXietpzllZfz52p4juxW0dZKfBOcBKWiFHzBISPafKtr2jSyAIUZKSn5LjnbUPLI3R6k+umHqnlEfe7hPLsGjGLLc5ICkRHAg/OX2U+01THhdNHrLID1L2+vndpHGe1alz5E1anJLy1qVxJUST5k60OF8EITnPAJGpo1yHabb2rreWEqHFmMesX9GlAyNvoluSW7Fa2mVf6zKwtw+Q4D6aObVQwjLTM7dn3K7Dg9bWHNJs89ic2bA/1Hplyebt0Pj1j5wT5DnQMvbS02YFqwQvSHwMemyx+6n30zMszNp2Zd3uk2bIajrQ2oMt9c5lQOCE5ACRg5NJqWzbbXaNobU2Q7EkqYmBRKt5YwQcHgCnljTNCyySTG0h7OZPafCqWjNn8p3nn+i3Mavl9lRn7xJdbbktuPNvyshAbQMqUlI5Y4YGCdK2xYBK2aanwYq7k88lzrOreCVRVJUQn4virIAJ89O+nNy4R4NpusCQyzJZiSVBtDyt1S2HsL3Uq47wxmo4zOtdrkJfgNSnlIWHWitfV7v5CsfKHDu599eBfYB9EcKiWQZYxYDmA0RLcBm47OR4gbZbnOFx9lwkBa1BW6WyOPBJ8KjSd8oeZWkpWpBSUq0IUDn+FOReuVzdaebQsraCkpcaRu43iScq8So+2kPQeqdCpLyRg5UlCt9Z/h7TV8ehsNehUTSCIOdM8C/Sk24nU5695sYTjdQd8k8uGnHxrhZHICulqHBIwOQznApFSqdwQ8WNqwlfWvq353DYkQaUSqkq2Dir0CiUq8aVSuhEqpVKq6onaNdpbCdxLylN/iL7ST6jSoXBl/LQYjh+c2MoPmniPVTSldKJXQktFFJrax3jz4o+kxOppXXiefknRoz7G8mbFWEjBSH2sKQoHiD59xpwtt9hhmbFeaMRM5hDDriCVNpSnHaDePlEeOASaZI016MoqacKc8RyI8Rzpcqhyv5RHozh+e0MoPmnl6qVzUMjNbZh0be7z1LW0vCOnqeTVtyu3hSKVMN02FXEgxHWmlzW0tRysK3UoSok6AcdSSefgKH2zlsSYkSVbo8QWuYlHo4Q0lDkRSE4W3kDKgeOudRTO3DnQlCTCd3wg5DsdWceY4j1ikZ1wl3BLLcpzeQwCG20oCEpzx0AAye+gwNdE8hp2vcHwvBF7p7Z2aYmrsLUSQ8h25NOLcW4ApDRRkE6YOMj1eNd2iPf5Cg3b7vub0lyM0hclTZcUhO8SEnlikLftKiHGtMZKFIMZ8l93H4IuBRSPPn5CiLZeozm2LUsvIjW+J1oZKyQMEKyrzUpWf/FeSDY3G9SR1SC4OFwL2uL+eZEtL2mdiuSfuijpaaSFuKMzO4kkgE4BIzimmXGvE22T7i7P9KbgvhlaQ8pe8Oa08ikZH7QpKzSGGbLf4zr7SHJCUpaClY3yCo6UvZ71Es6IDBDbzLrbomEBRKErwCnGgJwlOutestr2GxV8ZK0ktaObY3ov9luTZWGrJFnxYsmWJMNx9bpeShMdaCQRjHa1HDOTTsHoz9wsAbt8H4JuscJeZSwk9W4MhwhfygQdePKmB28W/4KiW4Q3pSIb7jrSnVhAKVHISQMkjv1FDtXO7zWBBjqc6sqWeqjox8tRJGmuNeHdXS0kd/d5svLo55Dd5012rm2ShbLlLbYukqIyCtLb7Pa3sHs7w5il5W0ct2a85EWQh9DaHAttJ69aR8sp1G9nurlFjah9q5SkR/wAw18Y6fUNE+s1sXREMFNtYEXkXlHeeP9b5vqAq9kDpTdjb9PN3/wDUFWYlR036zmcOZJLtT63FSbpI9HU4d89b2nlk8wjj7cVovQ4v81ihah+Fk4WfUn5I+mhVvKUoqUolROSSckmkVLpnHQNGshv4LL1nCCom5MfJb0IiTOfk/wAs8tY7idB5DhQilVpS6SUvWjWsawWaLJI97nm7jdbUqklKrFKrk8a9LytVlZWVFFsGu0qrKyoouwulErrKyuriUSuu0uVlZUXUq0+tpQWhakKHzknBo0XdboAlNMyR3rThX7QwfbWVlUSwRyfrF/O9Xw1MsJvG4hbC7W9neTJjnlu4WkfUa4MKKpXxdxb3fziFJ/hWVlBSUEYF2k+esJ3T8JK5vJLr9a2LW2T2rlDA794n+FbEG3N5L1yK8cmWifpOKysqiClbIdSfh9EVUcI6xo0I7l0JFqjatQXZCh86Q5gfsp99cvXuWtstNrTHZPFthO4D541PrNZWUwZRxN5r9eqR1GKVU/tHlN5crhS6ysoqyXpNS64K6ysqBRJqVSalVlZXVFqtVlZXFF//2Q==" alt="ตราโรงเรียน">
+    <div><h1 data-t="appName">ส่งงานครู</h1><div style="color:var(--muted);font-size:14px">โรงเรียนสารสาสน์วิเทศศึกษา · <span data-t="pilot">ตัวทดลอง</span></div></div>
+    <button class="chip langBtn" type="button" style="align-self:center">English</button>
+    <div id="stepId">
+      <label for="inId">เลขประจำตัวครู / Staff number</label>
+      <input id="inId" class="field" inputmode="numeric" autocomplete="username" placeholder="เช่น 1032" data-tph="idPh" style="text-align:center;margin-top:6px">
+      <button id="btnId" class="btn" style="width:100%;margin-top:12px" data-t="next">ถัดไป</button>
+    </div>
+    <div id="stepPin" class="hide">
+      <div id="pinHello" style="font-weight:500"></div>
+      <label for="inPin" id="pinLabel">ใส่ PIN</label>
+      <input id="inPin" class="field pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" style="margin-top:6px">
+      <input id="inPin2" class="field pin hide" type="password" inputmode="numeric" maxlength="6" placeholder="ยืนยัน PIN" data-tph="pinConfirm" aria-label="ยืนยัน PIN อีกครั้ง" style="margin-top:8px">
+      <button id="btnPin" class="btn" style="width:100%;margin-top:12px" data-t="signIn">เข้าสู่ระบบ</button>
+      <button id="btnBack" class="btn ghost" style="width:100%;margin-top:8px" data-t="changeId">เปลี่ยนเลขประจำตัว</button>
+    </div>
+    <div class="err" id="loginErr" role="alert"></div>
+  </div>
+</div>
+
+<div id="appView" class="hide">
+  <div class="wrap">
+    <header class="top">
+      <img id="hdrLogo" alt="">
+      <div class="t"><b data-t="appName">ส่งงานครู</b><span id="meLine"></span></div>
+      <button class="bell" id="bellBtn" type="button" aria-label="การแจ้งเตือน"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="badge hide" id="bellBadge"></span></button>
+      <button class="chip langBtn" type="button">English</button>
+      <div class="avatar" id="meAva" aria-hidden="true"></div>
+    </header>
+    <section id="feedView" style="display:flex;flex-direction:column;gap:14px">
+      <nav class="stories" id="stories" aria-label="หัวข้องาน"></nav>
+      <div id="topicCard"></div>
+      <div id="posts" style="display:flex;flex-direction:column;gap:14px"></div>
+    </section>
+    <section id="calView" class="hide card"></section>
+    <section id="reviewView" class="hide" style="flex-direction:column;gap:14px"></section>
+    <section id="rosterView" class="hide card"></section>
+    <section id="mineView" class="hide" style="display:flex;flex-direction:column;gap:14px"></section>
+  </div>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <button data-tab="feed" class="on" data-t="navFeed">ฟีด</button>
+    <button data-tab="cal" data-t="navCal">ปฏิทิน</button>
+    <button data-tab="review" data-t="navReview" id="navReview" class="hide">ตรวจงาน</button>
+    <button data-tab="roster" data-t="navRoster">ใครยังไม่ส่ง</button>
+    <button data-tab="mine" data-t="navMine">งานของฉัน</button>
+    <button data-tab="out" data-t="navOut">ออก</button>
+  </nav>
+</div>
+
+<div id="composer" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between"><h2 id="cTitle" data-t="cTitle">ส่งงาน</h2><button class="btn ghost" id="cClose" data-t="close">ปิด</button></div>
+    <div id="cTopic" style="color:var(--muted);font-size:14px"></div>
+    <label for="cText" data-t="details">รายละเอียดงาน</label>
+    <textarea id="cText" class="field">พฤติกรรม:
+สาเหตุ:
+วิธีแก้ไข / การดูแลแบบ 3R: </textarea>
+    <label for="cFiles" class="drop"><span data-t="drop1">แตะเพื่อแนบรูป / PDF / Word / วิดีโอ</span><br><span style="font-weight:300;font-size:13px;color:var(--muted)" data-t="drop2">เลือกได้หลายไฟล์ ไฟล์ใหญ่ก็ได้</span></label>
+    <input id="cFiles" type="file" multiple class="hide">
+    <div id="cList" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="err" id="cErr" role="alert"></div>
+    <button class="btn" id="cSend" data-t="submit">ส่งงาน</button>
+  </div>
+</div>
+
+<div id="topicForm" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between"><h2 id="tTitle" data-t="tTitle">หัวข้องานใหม่</h2><button class="btn ghost" id="tClose" data-t="close">ปิด</button></div>
+    <label for="tName" data-t="tName">ชื่อหัวข้อ</label><input id="tName" class="field" placeholder="เช่น ข้อมูลนักเรียนกลุ่มพิเศษ" data-tph="tNamePh">
+    <label for="tDesc" data-t="tDesc">รายละเอียดสิ่งที่ต้องส่ง</label><textarea id="tDesc" class="field" style="min-height:100px"></textarea>
+    <label for="tDue" data-t="tDue">กำหนดส่ง</label><input id="tDue" type="date" class="field">
+    <label for="tAud" data-t="tAud">ผู้ที่ต้องส่ง</label>
+    <select id="tAud" class="field"><option value="ทุกคน" data-t="audAll">ทุกคน</option><option value="ครูไทย" data-t="audTH">ครูไทย</option><option value="ครูต่างชาติ" data-t="audFR">ครูต่างชาติ</option></select>
+    <div class="err" id="tErr" role="alert"></div>
+    <button class="btn" id="tSave" data-t="tSave">เปิดหัวข้อ</button>
+  </div>
+</div>
+
+<div id="notifSheet" class="sheet hide" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between"><h2 id="nTitle" data-t="notif">การแจ้งเตือน</h2><button class="btn ghost" id="nClose" data-t="close">ปิด</button></div>
+    <div id="notifList"></div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox hide" role="dialog" aria-modal="true" aria-label="ดูรูป"><img id="lbImg" alt=""><button id="lbClose" aria-label="ปิด">×</button></div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+
+/* ── ภาษา / language ── */
+const L = {
+  th: {
+    appName: 'ส่งงานครู', pilot: 'ตัวทดลอง', idPh: 'เช่น 1032', next: 'ถัดไป', pinConfirm: 'ยืนยัน PIN', signIn: 'เข้าสู่ระบบ', changeId: 'เปลี่ยนเลขประจำตัว',
+    hello: 'สวัสดี ', pinEnter: 'ใส่ PIN ของคุณ', pinSet: 'ครั้งแรก: ตั้ง PIN ตัวเลข 4–6 หลัก (จำไว้ใช้ครั้งต่อไป)', pinMismatch: 'PIN ทั้งสองช่องไม่ตรงกัน',
+    connErr: 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง', loginFail: 'เข้าสู่ระบบไม่สำเร็จ', expired: 'หมดเวลาเข้าระบบ กรุณาเข้าสู่ระบบใหม่',
+    navFeed: 'ฟีด', navRoster: 'ใครยังไม่ส่ง', navMine: 'งานของฉัน', navOut: 'ออก', admin: ' · แอดมิน',
+    newTopic: 'หัวข้อใหม่', closedTag: ' (ปิดแล้ว)', noTopics: 'ยังไม่มีหัวข้องาน', noTopicsAdmin: 'ยังไม่มีหัวข้องาน กด + หัวข้อใหม่ เพื่อเริ่ม',
+    closedPill: 'ปิดรับงานแล้ว', sendMore: '+ ส่งเพิ่ม', postWork: '+ โพสต์งาน', youSent: 'คุณส่งแล้ว ✓', closeTopic: 'ปิดรับงาน', reopen: 'เปิดรับอีกครั้ง',
+    who: 'ผู้ที่ต้องส่ง: ', due: 'ส่งภายใน ', noDue: 'ไม่กำหนดวันส่ง', audAll: 'ทุกคน', audTH: 'ครูไทย', audFR: 'ครูต่างชาติ',
+    loading: 'กำลังโหลด…', loadFail: 'โหลดไม่สำเร็จ', mineEmpty: 'คุณยังไม่ได้ส่งงาน', feedEmpty: 'ยังไม่มีใครส่งงานในหัวข้อนี้',
+    checked: 'ตรวจแล้ว ✓', pending: 'รอตรวจ', likes: ' คนถูกใจ', media: ' รูป/วิดีโอ (ปัดดู)', video: 'วิดีโอ · ', commentPh: 'แสดงความคิดเห็น…', post: 'โพสต์',
+    del: 'ลบ', uncheck: 'ยกเลิกตรวจแล้ว', delPost: 'ลบโพสต์', confirmDel: 'แตะอีกครั้งเพื่อยืนยันลบ', quick: ['ดีมากครับ', 'ขอรูปเพิ่ม', 'ติดตามต่อ'],
+    rMissing: 'ยังไม่ส่ง', rPending: 'ส่งแล้ว รอตรวจ', rChecked: 'ตรวจแล้ว', rSum: (a, b, c, n) => `ยังไม่ส่ง ${a} · รอตรวจ ${b} · ตรวจแล้ว ${c} (จาก ${n} คน)`,
+    cTitle: 'ส่งงาน', close: 'ปิด', topicIs: 'หัวข้อ: ', details: 'รายละเอียดงาน', drop1: 'แตะเพื่อแนบรูป / PDF / Word / วิดีโอ', drop2: 'เลือกได้หลายไฟล์ ไฟล์ใหญ่ก็ได้',
+    template: 'พฤติกรรม: \nสาเหตุ: \nวิธีแก้ไข / การดูแลแบบ 3R: ', remove: 'เอาออก', upErr: 'ผิดพลาด', upDone: 'เสร็จ ✓', submit: 'ส่งงาน',
+    needContent: 'กรุณาใส่รายละเอียดหรือแนบไฟล์', sent: 'ส่งงานแล้ว', sendFail: 'ส่งงานไม่สำเร็จ ลองอีกครั้ง (ไฟล์ที่เสร็จแล้วไม่ต้องอัปโหลดใหม่)', bigFail: 'อัปโหลดไฟล์ใหญ่ไม่สำเร็จ: ',
+    tTitle: 'หัวข้องานใหม่', tName: 'ชื่อหัวข้อ', tNamePh: 'เช่น ข้อมูลนักเรียนกลุ่มพิเศษ', tDesc: 'รายละเอียดสิ่งที่ต้องส่ง', tDue: 'กำหนดส่ง', tAud: 'ผู้ที่ต้องส่ง', tSave: 'เปิดหัวข้อ', opened: 'เปิดหัวข้อแล้ว',
+    navReview: 'ตรวจงาน', rvTitle: 'ตรวจงานทั้งหมด', rvPending: 'รอตรวจ', rvChecked: 'ตรวจแล้ว', rvMissing: 'ยังไม่ส่ง (หัวข้อที่เปิดอยู่)', rvSoon: 'ครบกำหนดใน 7 วัน',
+    rvSearch: 'ค้นหาชื่อครู', rvTopic: 'หัวข้อ', rvAllTopics: 'ทุกหัวข้อ', rvStatus: 'สถานะ', rvAll: 'ทั้งหมด', rvEmpty: 'ไม่มีงานตรงกับตัวกรองนี้', rvClear: 'ล้างตัวกรอง',
+    rvPick: 'เลือกงานจากรายการเพื่อดูรายละเอียดและตรวจงาน', rvRefresh: 'โหลดใหม่', rvUpdated: 'อัปเดต ', rvFiles: ' ไฟล์', rvNone: 'ยังไม่มีใครส่งงาน', rvGoRoster: 'ดูรายชื่อ',
+    addCal: '+ ปฏิทินของฉัน', icsDesc: 'ส่งงานที่เว็บส่งงานครู',
+    navCal: 'ปฏิทิน', notif: 'การแจ้งเตือน', notifEmpty: 'ยังไม่มีการแจ้งเตือน',
+    nTopic: (n) => `หัวข้องานใหม่: <b>${n.topic}</b>${n.due ? ' · ส่งภายใน ' + dueText(n.due) : ''}`,
+    nDue: (n) => `ใกล้ครบกำหนดแล้ว: <b>${n.topic}</b> · ส่งภายใน ${dueText(n.due)}`,
+    nLate: (n) => `เลยกำหนดส่งแล้ว ยังไม่ได้ส่ง: <b>${n.topic}</b>`,
+    nComment: (n) => `<b>${n.who}</b> คอมเมนต์งานของคุณ: “${n.text}”`,
+    nLike: (n) => `<b>${n.who}</b> ถูกใจงานของคุณ (${n.topic})`,
+    nPost: (n) => `<b>${n.who}</b> ส่งงาน: ${n.topic}`,
+    calMonth: 'งานที่ครบกำหนดเดือนนี้', calDay: 'งานที่ครบกำหนดวันนี้', calNone: 'เดือนนี้ไม่มีงานครบกำหนด', calDayNone: 'ไม่มีงานครบกำหนดในวันนี้', calAll: 'ดูทั้งเดือน',
+    cSent: 'ส่งแล้ว', cNot: 'ยังไม่ส่ง', cLate: 'เลยกำหนด', cClosed: 'ปิดแล้ว', cDone: (d, n) => `ส่งแล้ว ${d}/${n}`, prevM: 'เดือนก่อน', nextM: 'เดือนถัดไป',
+    lgNot: 'ยังไม่ส่ง', lgSent: 'ส่งแล้ว', lgOther: 'งานของครูท่านอื่น / ปิดแล้ว',
+    failed: 'ทำรายการไม่สำเร็จ', justNow: 'เมื่อสักครู่', min: ' นาที', hr: ' ชม.', locale: 'th-TH', other: 'English'
+  },
+  en: {
+    appName: 'Teacher Submissions', pilot: 'Pilot', idPh: 'e.g. 2010', next: 'Next', pinConfirm: 'Confirm PIN', signIn: 'Sign in', changeId: 'Use another number',
+    hello: 'Hello ', pinEnter: 'Enter your PIN', pinSet: 'First time: set a 4–6 digit PIN (remember it for next time)', pinMismatch: 'The two PINs do not match',
+    connErr: 'Cannot connect. Please try again.', loginFail: 'Sign-in failed', expired: 'Your session has ended. Please sign in again.',
+    navFeed: 'Feed', navRoster: 'Not yet sent', navMine: 'My work', navOut: 'Sign out', admin: ' · Admin',
+    newTopic: 'New topic', closedTag: ' (closed)', noTopics: 'No topics yet', noTopicsAdmin: 'No topics yet. Tap + New topic to start.',
+    closedPill: 'Closed for submissions', sendMore: '+ Add more', postWork: '+ Post work', youSent: 'You have sent ✓', closeTopic: 'Close topic', reopen: 'Reopen',
+    who: 'Who submits: ', due: 'Due ', noDue: 'No deadline', audAll: 'Everyone', audTH: 'Thai teachers', audFR: 'Foreign teachers',
+    loading: 'Loading…', loadFail: 'Could not load', mineEmpty: 'You have not sent any work yet', feedEmpty: 'Nobody has posted in this topic yet',
+    checked: 'Checked ✓', pending: 'Awaiting review', likes: ' likes', media: ' photos/videos (swipe)', video: 'Video · ', commentPh: 'Write a comment…', post: 'Post',
+    del: 'Delete', uncheck: 'Undo checked', delPost: 'Delete post', confirmDel: 'Tap again to confirm', quick: ['Great work', 'More photos please', 'Please follow up'],
+    rMissing: 'Not sent', rPending: 'Sent, awaiting review', rChecked: 'Checked', rSum: (a, b, c, n) => `Not sent ${a} · Awaiting ${b} · Checked ${c} (of ${n})`,
+    cTitle: 'Submit work', close: 'Close', topicIs: 'Topic: ', details: 'Details', drop1: 'Tap to attach photos / PDF / Word / video', drop2: 'Several files at once, large files OK',
+    template: 'Behaviour: \nCause: \nSolution / 3R care: ', remove: 'Remove', upErr: 'Error', upDone: 'Done ✓', submit: 'Submit',
+    needContent: 'Please add details or attach a file', sent: 'Work submitted', sendFail: 'Could not submit. Try again (finished files will not upload twice).', bigFail: 'Large file upload failed: ',
+    tTitle: 'New topic', tName: 'Topic name', tNamePh: 'e.g. Students with special needs', tDesc: 'What to submit', tDue: 'Due date', tAud: 'Who submits', tSave: 'Open topic', opened: 'Topic opened',
+    navReview: 'Review', rvTitle: 'All submissions', rvPending: 'Awaiting review', rvChecked: 'Checked', rvMissing: 'Not sent (open topics)', rvSoon: 'Due in 7 days',
+    rvSearch: 'Search teacher', rvTopic: 'Topic', rvAllTopics: 'All topics', rvStatus: 'Status', rvAll: 'All', rvEmpty: 'No work matches these filters', rvClear: 'Clear filters',
+    rvPick: 'Pick a submission to see details and review it', rvRefresh: 'Reload', rvUpdated: 'Updated ', rvFiles: ' files', rvNone: 'No submissions yet', rvGoRoster: 'See roster',
+    addCal: '+ My calendar', icsDesc: 'Submit on the Teacher Submissions site',
+    navCal: 'Calendar', notif: 'Notifications', notifEmpty: 'No notifications yet',
+    nTopic: (n) => `New topic: <b>${n.topic}</b>${n.due ? ' · due ' + dueText(n.due) : ''}`,
+    nDue: (n) => `Due soon: <b>${n.topic}</b> · ${dueText(n.due)}`,
+    nLate: (n) => `Past the deadline, not sent yet: <b>${n.topic}</b>`,
+    nComment: (n) => `<b>${n.who}</b> commented on your work: “${n.text}”`,
+    nLike: (n) => `<b>${n.who}</b> liked your work (${n.topic})`,
+    nPost: (n) => `<b>${n.who}</b> submitted: ${n.topic}`,
+    calMonth: 'Due this month', calDay: 'Due on this day', calNone: 'Nothing due this month', calDayNone: 'Nothing due on this day', calAll: 'Whole month',
+    cSent: 'Sent', cNot: 'Not sent', cLate: 'Late', cClosed: 'Closed', cDone: (d, n) => `${d}/${n} sent`, prevM: 'Previous month', nextM: 'Next month',
+    lgNot: 'Not sent', lgSent: 'Sent', lgOther: 'Others / closed',
+    failed: 'Something went wrong', justNow: 'just now', min: ' min', hr: ' h', locale: 'en-GB', other: 'ภาษาไทย'
+  }
+};
+const AUD = { 'ทุกคน': 'audAll', 'ครูไทย': 'audTH', 'ครูต่างชาติ': 'audFR' };
+const SERVER_EN = {
+  'ไม่พบเลขประจำตัวนี้ในระบบ': 'This staff number is not in the system', 'PIN ต้องเป็นตัวเลข 4–6 หลัก': 'PIN must be 4–6 digits',
+  'ใส่ PIN ผิดหลายครั้ง กรุณารอ 10 นาที': 'Too many wrong PINs. Please wait 10 minutes.', 'PIN ไม่ถูกต้อง': 'Wrong PIN',
+  'หัวข้อนี้ปิดรับงานแล้ว': 'This topic is closed', 'กรุณาใส่รายละเอียดหรือแนบไฟล์': 'Please add details or attach a file',
+  'กรุณาพิมพ์ความคิดเห็น': 'Please type a comment', 'เฉพาะแอดมินเท่านั้น': 'Admins only', 'กรุณาใส่ชื่อหัวข้อ': 'Please enter a topic name'
+};
+let lang = store.get('lang') || 'th';
+const T = (k) => (L[lang][k] !== undefined ? L[lang][k] : L.th[k]);
+const msg = (m) => { m = String(m || '').replace(/^Error:\s*/, ''); return lang === 'en' ? (SERVER_EN[m] || m) : m; };
+const isBlank = (text) => !text.replace(/พฤติกรรม:|สาเหตุ:|วิธีแก้ไข \/ การดูแลแบบ 3R:|Behaviour:|Cause:|Solution \/ 3R care:|\s/g, '');
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t); });
+  document.querySelectorAll('[data-tph]').forEach((el) => { el.placeholder = T(el.dataset.tph); });
+  document.querySelectorAll('.langBtn').forEach((b) => { b.textContent = T('other'); b.setAttribute('lang', lang === 'th' ? 'en' : 'th'); });
+  const ct = $('#cText'); if (isBlank(ct.value)) ct.value = T('template');
+}
+function setLang(l) {
+  lang = l; store.set('lang', l); applyLang();
+  if (S.user) { $('#meLine').textContent = S.user.name + (S.user.role === 'admin' ? T('admin') : ''); renderStories(); renderTopic(); showTab(S.tab); renderBell(); renderNotifs(); }
+  else if (!$('#stepPin').classList.contains('hide')) $('#pinLabel').textContent = hasPin ? T('pinEnter') : T('pinSet');
+}
+document.querySelectorAll('.langBtn').forEach((b) => b.addEventListener('click', () => setLang(lang === 'th' ? 'en' : 'th')));
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbxE_l9_JiPTJAnpPz0N3bb6J3_GARIHvbWG6OYp9Q4Epz1GpI6IMqPH1CS5051Xd3fHXg/exec';
+const run = async (fn, ...args) => {
+  let d;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', credentials: 'omit', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) });
+    d = await r.json();
+  } catch (e) { throw new Error(T('connErr')); }
+  if (!d.ok) {
+    if (String(d.error).indexOf('SESSION_EXPIRED') >= 0) toLogin(T('expired'));
+    throw new Error(d.error);
+  }
+  return d.result;
+};
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('hide'), 2600); };
+const initials = (n) => { const s = String(n || '').replace(/^(น\.ส\.|นาง|นาย|MS\.|MR\.|MRS\.)\s*/i, '').trim(); return s.slice(0, 2); };
+const when = (iso) => { if (!iso) return ''; const d = new Date(iso); const m = Math.round((Date.now() - d) / 60000); if (m < 1) return T('justNow'); if (m < 60) return m + T('min'); if (m < 1440) return Math.round(m / 60) + T('hr'); return d.toLocaleDateString(T('locale'), { day: 'numeric', month: 'short' }); };
+const dueText = (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString(T('locale'), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : T('noDue');
+const fmtSize = (b) => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const ICON = { heart: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="FILL" stroke="STROKE" stroke-width="1.8"/></svg>', file: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#1E4C8A" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>' };
+
+let S = { token: store.get('tk'), user: null, topics: [], topicId: store.get('topic'), tab: 'feed', posts: [], pendingId: null };
+
+/* ── login ── */
+function toLogin(m) {
+  store.set('tk', null); S.token = null; S.user = null; S.tab = 'feed';
+  clearInterval(notifTimer); N = { items: [], unread: 0 }; renderBell();
+  ['#posts', '#mineView', '#rosterView', '#topicCard', '#stories'].forEach((x) => { $(x).innerHTML = ''; });
+  $('#appView').classList.add('hide'); $('#loginView').classList.remove('hide');
+  $('#stepPin').classList.add('hide'); $('#stepId').classList.remove('hide');
+  $('#loginErr').textContent = m || '';
+}
+let hasPin = true;
+$('#btnId').addEventListener('click', async () => {
+  const id = $('#inId').value.trim(); if (!id) return;
+  $('#btnId').disabled = true; $('#loginErr').textContent = '';
+  try {
+    const r = await run('checkId', id);
+    if (!r.ok) { $('#loginErr').textContent = msg(r.msg); return; }
+    hasPin = r.hasPin; S.pendingId = id;
+    if (!store.get('lang') && /^(MS|MR|MRS)\./i.test(r.name)) setLang('en');
+    $('#pinHello').textContent = T('hello') + r.name;
+    $('#pinLabel').textContent = hasPin ? T('pinEnter') : T('pinSet');
+    $('#inPin2').classList.toggle('hide', hasPin);
+    $('#stepId').classList.add('hide'); $('#stepPin').classList.remove('hide'); $('#inPin').value = ''; $('#inPin2').value = ''; $('#inPin').focus();
+  } catch (e) { $('#loginErr').textContent = T('connErr'); }
+  finally { $('#btnId').disabled = false; }
+});
+$('#inId').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnId').click(); });
+$('#inPin').addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (hasPin) $('#btnPin').click(); else $('#inPin2').focus(); });
+$('#inPin2').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#btnPin').click(); });
+$('#btnBack').addEventListener('click', () => { $('#stepPin').classList.add('hide'); $('#stepId').classList.remove('hide'); $('#loginErr').textContent = ''; });
+$('#btnPin').addEventListener('click', async () => {
+  const pin = $('#inPin').value.trim();
+  if (!hasPin && pin !== $('#inPin2').value.trim()) { $('#loginErr').textContent = T('pinMismatch'); return; }
+  $('#btnPin').disabled = true; $('#loginErr').textContent = '';
+  try {
+    const r = await run('login', S.pendingId, pin);
+    if (!r.ok) { $('#loginErr').textContent = msg(r.msg); return; }
+    S.token = r.token; store.set('tk', r.token); await start();
+  } catch (e) { $('#loginErr').textContent = T('loginFail'); }
+  finally { $('#btnPin').disabled = false; }
+});
+
+/* ── app ── */
+async function start() {
+  const b = await run('bootstrap', S.token);
+  S.user = b.user; S.topics = b.topics;
+  if (!store.get('lang') && S.user.group === 'ครูต่างชาติ') { lang = 'en'; store.set('lang', 'en'); applyLang(); }
+  if (!S.topics.some((t) => t.id === S.topicId)) S.topicId = (S.topics[0] || {}).id || null;
+  $('#loginView').classList.add('hide'); $('#appView').classList.remove('hide');
+  $('#meLine').textContent = S.user.name + (S.user.role === 'admin' ? T('admin') : '');
+  $('#meAva').textContent = initials(S.user.name);
+  $('#navReview').classList.toggle('hide', S.user.role !== 'admin');
+  if (S.tab === 'review' && S.user.role !== 'admin') S.tab = 'feed';
+  renderStories(); renderTopic(); showTab(S.tab);
+  loadNotifs(); clearInterval(notifTimer); notifTimer = setInterval(() => { if (!document.hidden) loadNotifs(); }, 120000);
+}
+async function refreshTopics() { const b = await run('bootstrap', S.token); S.topics = b.topics; renderStories(); renderTopic(); }
+
+function renderStories() {
+  const items = S.topics.map((t) => {
+    const pct = t.total ? Math.round(t.done / t.total * 100) : 0;
+    const col = pct >= 100 ? 'var(--green)' : 'var(--red)';
+    return `<button class="story${t.id === S.topicId ? ' on' : ''}" data-topic="${esc(t.id)}" aria-label="${esc(t.title)} ${t.done}/${t.total}">
+      <span class="ring" style="background:conic-gradient(${col} ${pct}%, #EAD6C6 0)"><span>${t.done}/${t.total}</span></span>
+      <small>${esc(t.title)}${t.status === 'closed' ? esc(T('closedTag')) : ''}</small></button>`;
+  });
+  if (S.user.role === 'admin') items.push(`<button class="story" id="newTopic" aria-label="${esc(T('newTopic'))}"><span class="ring" style="background:#EAD6C6"><span style="font-size:28px;font-weight:300">+</span></span><small>${esc(T('newTopic'))}</small></button>`);
+  $('#stories').innerHTML = items.join('');
+}
+$('#stories').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'newTopic') return openSheet('#topicForm');
+  S.topicId = b.dataset.topic; store.set('topic', S.topicId); renderStories(); renderTopic(); loadFeed();
+});
+
+function topic() { return S.topics.find((t) => t.id === S.topicId); }
+function renderTopic() {
+  const t = topic();
+  if (!t) { $('#topicCard').innerHTML = `<div class="card empty">${esc(S.user && S.user.role === 'admin' ? T('noTopicsAdmin') : T('noTopics'))}</div>`; return; }
+  const action = t.status !== 'open' ? `<span class="pill">${esc(T('closedPill'))}</span>`
+    : `<button class="btn" id="openComposer">${esc(t.iSent ? T('sendMore') : T('postWork'))}</button>`;
+  const admin = S.user.role === 'admin' ? `<button class="btn ghost" id="toggleTopic">${esc(t.status === 'open' ? T('closeTopic') : T('reopen'))}</button>` : '';
+  $('#topicCard').innerHTML = `<div class="card topic">
+    <div class="meta">${esc(T('who') + T(AUD[t.audience] || 'audAll'))} · ${esc(t.due ? T('due') + dueText(t.due) : T('noDue'))}</div>
+    <h1>${esc(t.title)}</h1>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}
+    <div class="row" style="margin-top:12px">${action}${t.iSent ? `<span class="pill ok">${esc(T('youSent'))}</span>` : ''}${t.due && t.status === 'open' ? `<button class="btn ghost" id="icsBtn">${esc(T('addCal'))}</button>` : ''}${admin}</div></div>`;
+}
+$('#topicCard').addEventListener('click', async (e) => {
+  if (e.target.id === 'openComposer') openComposer();
+  if (e.target.id === 'icsBtn') downloadIcs(topic());
+  if (e.target.id === 'toggleTopic') {
+    const t = topic(); e.target.disabled = true;
+    try { await run('setTopicStatus', S.token, t.id, t.status === 'open' ? 'closed' : 'open'); await refreshTopics(); } catch (err) { toast(msg(err.message)); }
+  }
+});
+
+/* ── feed ── */
+async function loadFeed() {
+  if (S.tab === 'review') return loadReview(true);
+  const box = S.tab === 'mine' ? $('#mineView') : $('#posts');
+  if (S.tab === 'feed' && !S.topicId) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="empty">${esc(T('loading'))}</div>`;
+  try {
+    S.posts = await run('feed', S.token, S.topicId, S.tab === 'mine');
+    box.innerHTML = S.posts.length ? S.posts.map(postHtml).join('') : `<div class="empty">${esc(S.tab === 'mine' ? T('mineEmpty') : T('feedEmpty'))}</div>`;
+    loadThumbs(box);
+  } catch (e) { box.innerHTML = `<div class="empty">${esc(T('loadFail'))}</div>`; }
+}
+const isVisual = (m) => /^image\/|^video\//.test(m);
+function postHtml(p) {
+  const isAdmin = S.user.role === 'admin';
+  const visual = p.files.filter((f) => isVisual(f.mime));
+  const other = p.files.filter((f) => !isVisual(f.mime));
+  const gallery = visual.length ? `<div class="gallery">${visual.map((f) => `<button data-view="${esc(f.id)}" data-mime="${esc(f.mime)}" aria-label="${esc(f.name)}"><img data-thumb="${esc(f.id)}" alt="${esc(f.name)}" class="hide"><span>${/^video/.test(f.mime) ? esc(T('video')) : ''}${esc(f.name)}</span></button>`).join('')}</div>` : '';
+  const files = other.length ? `<div class="files">${other.map((f) => `<button class="file" data-open="${esc(f.id)}">${ICON.file}<span>${esc(f.name)}</span><span style="color:var(--muted)">${fmtSize(f.size)}</span></button>`).join('')}</div>` : '';
+  const comments = p.comments.map((c) => `<div class="cm${c.admin ? ' admin' : ''}"><b>${esc(c.author)}</b> ${esc(c.text)}${isAdmin ? `<button class="x" data-delc="${esc(c.id)}">${esc(T('del'))}</button>` : ''}</div>`).join('');
+  const heart = ICON.heart.replace('FILL', p.liked ? '#B3261E' : 'none').replace('STROKE', p.liked ? '#B3261E' : '#2A1E16');
+  return `<article class="post" data-post="${esc(p.id)}">
+    <div class="head"><span class="ava">${esc(initials(p.author))}</span><div class="who"><b>${esc(p.author)}</b><small>${S.tab === 'mine' || S.tab === 'review' ? esc(p.topic) + ' · ' : ''}${esc(when(p.createdAt))}${visual.length > 1 ? ' · ' + visual.length + esc(T('media')) : ''}</small></div>
+    <span class="pill${p.status === 'checked' ? ' ok' : ''}">${esc(p.status === 'checked' ? T('checked') : T('pending'))}</span></div>
+    ${gallery}
+    <div class="body">
+      <div class="row" style="gap:2px"><button class="like" data-like aria-pressed="${p.liked}" aria-label="like">${heart}</button><span style="font-weight:500">${p.likes}${esc(T('likes'))}</span></div>
+      ${p.text ? `<div class="text">${esc(p.text)}</div>` : ''}
+      ${files}
+      ${comments}
+      ${isAdmin ? `<div class="chips">${T('quick').map((q) => `<button class="chip" data-quick="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''}
+      <div class="say"><label class="hide" for="c-${esc(p.id)}">${esc(T('commentPh'))}</label><input id="c-${esc(p.id)}" placeholder="${esc(T('commentPh'))}" maxlength="2000"><button data-send>${esc(T('post'))}</button></div>
+      ${isAdmin ? `<div class="admin-bar"><button class="chk" data-status="${p.status === 'checked' ? 'pending' : 'checked'}">${esc(p.status === 'checked' ? T('uncheck') : T('checked'))}</button><button data-delp>${esc(T('delPost'))}</button></div>` : ''}
+    </div></article>`;
+}
+let thumbQ = [], thumbBusy = 0;
+function loadThumbs(root) { root.querySelectorAll('img[data-thumb]').forEach((img) => thumbQ.push(img)); pumpThumbs(); }
+function pumpThumbs() {
+  while (thumbBusy < 4 && thumbQ.length) {
+    const img = thumbQ.shift(); thumbBusy++;
+    run('thumb', S.token, img.dataset.thumb, 900).then((u) => { if (u) { img.src = u; img.classList.remove('hide'); if (img.nextElementSibling) img.nextElementSibling.remove(); } })
+      .catch(() => {}).finally(() => { thumbBusy--; pumpThumbs(); });
+  }
+}
+async function onPostClick(e) {
+  const art = e.target.closest('[data-post]'); if (!art) return;
+  const id = art.dataset.post; const t = e.target.closest('button'); if (!t) return;
+  try {
+    if (t.hasAttribute('data-like')) { await run('toggleLike', S.token, id); return loadFeed(); }
+    if (t.hasAttribute('data-send')) { const inp = art.querySelector('.say input'); const v = inp.value.trim(); if (!v) return; t.disabled = true; await run('addComment', S.token, id, v); return loadFeed(); }
+    if (t.dataset.quick) { t.disabled = true; await run('addComment', S.token, id, t.dataset.quick); return loadFeed(); }
+    if (t.dataset.status) { t.disabled = true; await run('setPostStatus', S.token, id, t.dataset.status); return loadFeed(); }
+    if (t.hasAttribute('data-delp')) { if (t.dataset.sure) { await run('deletePost', S.token, id); await refreshTopics(); return loadFeed(); } t.dataset.sure = 1; t.textContent = T('confirmDel'); return; }
+    if (t.dataset.delc) { await run('deleteComment', S.token, t.dataset.delc); return loadFeed(); }
+    if (t.dataset.open) { const url = await run('fileLink', S.token, t.dataset.open); window.open(url, '_blank'); return; }
+    if (t.dataset.view) {
+      if (/^video/.test(t.dataset.mime)) { const url = await run('fileLink', S.token, t.dataset.view); window.open(url, '_blank'); return; }
+      $('#lbImg').src = ''; $('#lightbox').classList.remove('hide');
+      $('#lbImg').src = await run('thumb', S.token, t.dataset.view, 1600);
+    }
+  } catch (err) { toast(msg(err.message) || T('failed')); t.disabled = false; }
+}
+$('#posts').addEventListener('click', onPostClick);
+$('#mineView').addEventListener('click', onPostClick);
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.say input')) e.target.nextElementSibling.click(); if (e.key === 'Escape' && !uploading) closeAll(); });
+$('#lbClose').addEventListener('click', () => $('#lightbox').classList.add('hide'));
+
+/* ── tabs ── */
+function showTab(tab) {
+  if (tab === 'out') { run('logout', S.token).catch(() => {}); return toLogin(''); }
+  S.tab = tab;
+  document.querySelectorAll('.nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  $('#feedView').classList.toggle('hide', tab !== 'feed');
+  $('#calView').classList.toggle('hide', tab !== 'cal');
+  $('#reviewView').classList.toggle('hide', tab !== 'review'); $('#reviewView').style.display = tab === 'review' ? 'flex' : '';
+  document.querySelector('.wrap').classList.toggle('wide', tab === 'review');
+  $('#rosterView').classList.toggle('hide', tab !== 'roster');
+  $('#mineView').classList.toggle('hide', tab !== 'mine');
+  if (tab === 'review') return loadReview(false);
+  if (tab === 'cal') { renderCal(); refreshTopics().then(() => { if (S.tab === 'cal') renderCal(); }).catch(() => {}); return; }
+  if (tab === 'roster') loadRoster(); else loadFeed();
+}
+function goTopic(id) {
+  if (!S.topics.some((t) => t.id === id)) return toast(T('failed'));
+  S.topicId = id; store.set('topic', id); renderStories(); renderTopic(); showTab('feed'); window.scrollTo(0, 0);
+}
+
+/* ── review dashboard (admin) ── */
+const R = { posts: [], sel: null, q: '', topic: '', status: 'pending', at: null, busy: false };
+async function loadReview(keep) {
+  const box = $('#reviewView');
+  if (!R.at) box.innerHTML = `<div class="card empty">${esc(T('loading'))}</div>`;
+  R.busy = true;
+  try {
+    const [posts] = await Promise.all([run('feed', S.token, '*', false), refreshTopics()]);
+    R.posts = posts; R.at = new Date();
+    if (!keep || !R.posts.some((p) => p.id === R.sel)) R.sel = (rvShown()[0] || {}).id || null;
+    renderReview();
+  } catch (e) { box.innerHTML = `<div class="card empty">${esc(T('loadFail'))}</div>`; }
+  finally { R.busy = false; }
+}
+function rvShown() {
+  const q = R.q.trim().toLowerCase();
+  return R.posts.filter((p) => (R.status === 'all' || p.status === R.status) && (!R.topic || p.topicId === R.topic) && (!q || String(p.author).toLowerCase().includes(q)));
+}
+function renderReview() {
+  const box = $('#reviewView');
+  const open = S.topics.filter((t) => t.status === 'open');
+  const today = ymd(new Date()), week = ymd(new Date(Date.now() + 7 * 86400000));
+  const n = { pending: R.posts.filter((p) => p.status !== 'checked').length, checked: R.posts.filter((p) => p.status === 'checked').length,
+    missing: open.reduce((a, t) => a + Math.max(0, t.total - t.done), 0), soon: open.filter((t) => t.due && t.due >= today && t.due <= week).length };
+  const shown = rvShown();
+  const card = (k, label, val, color) => `<button class="rv-card${R.status === k ? ' on' : ''}" data-rvcard="${k}"><small>${esc(label)}</small><b style="color:${color}">${val}</b></button>`;
+  const rows = shown.map((p) => `<button class="rv-row${p.id === R.sel ? ' on' : ''}" data-rvsel="${esc(p.id)}"><span class="ava">${esc(initials(p.author))}</span>
+    <span class="w"><b>${esc(p.author)}</b><small>${esc(p.topic)} · ${esc(when(p.createdAt))}${p.files.length ? ' · ' + p.files.length + esc(T('rvFiles')) : ''}${p.comments.length ? ' · 💬 ' + p.comments.length : ''}</small></span>
+    <span class="pill${p.status === 'checked' ? ' ok' : ''}">${esc(p.status === 'checked' ? T('checked') : T('pending'))}</span></button>`).join('');
+  const sel = R.posts.find((p) => p.id === R.sel);
+  box.innerHTML = `<div class="rv-h"><h2>${esc(T('rvTitle'))}</h2><div class="row"><small style="color:var(--muted)">${R.at ? esc(T('rvUpdated') + R.at.toLocaleTimeString(T('locale'), { hour: '2-digit', minute: '2-digit' })) : ''}</small><button class="btn ghost" data-rvreload>${esc(T('rvRefresh'))}</button></div></div>
+    <div class="rv-cards">${card('pending', T('rvPending'), n.pending, 'var(--red)')}${card('checked', T('rvChecked'), n.checked, 'var(--green)')}
+      <button class="rv-card" data-rvroster><small>${esc(T('rvMissing'))}</small><b style="color:#8A5A00">${n.missing}</b></button>
+      <button class="rv-card" data-rvcal><small>${esc(T('rvSoon'))}</small><b style="color:var(--navy)">${n.soon}</b></button></div>
+    <div class="rv-bar">
+      <label style="flex:1 1 200px">${esc(T('rvSearch'))}<input class="field" id="rvQ" value="${esc(R.q)}" autocomplete="off"></label>
+      <label style="flex:1 1 200px">${esc(T('rvTopic'))}<select class="field" id="rvTopic"><option value="">${esc(T('rvAllTopics'))}</option>${S.topics.map((t) => `<option value="${esc(t.id)}"${t.id === R.topic ? ' selected' : ''}>${esc(t.title)}</option>`).join('')}</select></label>
+      <div class="row" role="group" aria-label="${esc(T('rvStatus'))}">${[['all', T('rvAll')], ['pending', T('rvPending')], ['checked', T('rvChecked')]].map(([k, l]) => `<button class="chip" data-rvst="${k}" aria-pressed="${R.status === k}" style="${R.status === k ? 'background:var(--red);color:#fff;border-color:var(--red)' : ''}">${esc(l)}</button>`).join('')}</div>
+    </div>
+    <div class="rv-body">
+      <div class="rv-list">${rows || `<div class="empty">${esc(R.posts.length ? T('rvEmpty') : T('rvNone'))}${R.posts.length ? `<br><button class="chip" data-rvclear style="margin-top:10px">${esc(T('rvClear'))}</button>` : ''}</div>`}</div>
+      <div class="rv-side" id="rvSide">${sel ? postHtml(sel) : `<div class="card empty">${esc(T('rvPick'))}</div>`}</div>
+    </div>`;
+  if (sel) loadThumbs($('#rvSide'));
+}
+$('#reviewView').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || e.target.closest('#rvSide')) return;
+  if (b.dataset.rvsel) { R.sel = b.dataset.rvsel; return renderReview(); }
+  if (b.dataset.rvcard) { R.status = b.dataset.rvcard; return renderReview(); }
+  if (b.dataset.rvst) { R.status = b.dataset.rvst; return renderReview(); }
+  if (b.hasAttribute('data-rvclear')) { R.q = ''; R.topic = ''; R.status = 'all'; return renderReview(); }
+  if (b.hasAttribute('data-rvreload')) { if (!R.busy) loadReview(true); return; }
+  if (b.hasAttribute('data-rvroster')) { if (R.topic) { S.topicId = R.topic; store.set('topic', R.topic); } return showTab('roster'); }
+  if (b.hasAttribute('data-rvcal')) return showTab('cal');
+});
+$('#reviewView').addEventListener('click', (e) => { if (e.target.closest('#rvSide')) onPostClick(e); });
+$('#reviewView').addEventListener('input', (e) => {
+  if (e.target.id === 'rvQ') { R.q = e.target.value; const pos = e.target.selectionStart; renderReview(); const q = $('#rvQ'); q.focus(); q.setSelectionRange(pos, pos); }
+});
+$('#reviewView').addEventListener('change', (e) => { if (e.target.id === 'rvTopic') { R.topic = e.target.value; renderReview(); } });
+
+/* ── add to my calendar (.ics) ── */
+function downloadIcs(t) {
+  if (!t || !t.due) return;
+  const d = t.due.replace(/-/g, ''), next = ymd(new Date(new Date(t.due + 'T00:00:00').getTime() + 86400000)).replace(/-/g, '');
+  const clean = (v) => String(v || '').replace(/[\\;,]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//teacher-submit//TH', 'BEGIN:VEVENT', 'UID:' + t.id + '@teacher-submit', 'DTSTAMP:' + stamp,
+    'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + next, 'SUMMARY:' + clean(T('due') + t.title), 'DESCRIPTION:' + clean(T('icsDesc') + ' ' + location.href),
+    'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + clean(t.title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'due-' + t.due + '.ics';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* ── calendar ── */
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+let calMonth = null, calSel = null;
+function calState(t) {
+  const late = t.due && t.due < ymd(new Date());
+  if (t.status !== 'open') return { c: '#B9AA9A', pill: 'mute', txt: T('cClosed') };
+  if (t.mustSend && t.iSent) return { c: 'var(--green)', pill: 'ok', txt: T('cSent') };
+  if (t.mustSend) return { c: 'var(--red)', pill: 'bad', txt: late ? T('cLate') : T('cNot') };
+  return { c: '#B9AA9A', pill: '', txt: T('cDone')(t.done, t.total) };
+}
+function renderCal() {
+  if (!calMonth) { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }
+  const y = calMonth.getFullYear(), m = calMonth.getMonth(), today = ymd(new Date());
+  const byDay = {};
+  S.topics.forEach((t) => { if (t.due) (byDay[t.due] = byDay[t.due] || []).push(t); });
+  const wd = [...Array(7)].map((_, i) => new Date(2024, 0, 7 + i).toLocaleDateString(T('locale'), { weekday: 'narrow' }));
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const k = y + '-' + pad(m + 1) + '-' + pad(d), list = byDay[k] || [];
+    const dots = list.slice(0, 3).map((t) => `<b style="background:${calState(t).c}"></b>`).join('');
+    cells += `<button class="d${k === today ? ' today' : ''}${k === calSel ? ' sel' : ''}${list.length ? ' has' : ''}" data-day="${k}" aria-label="${esc(new Date(y, m, d).toLocaleDateString(T('locale'), { day: 'numeric', month: 'long' }))}${list.length ? ' · ' + list.length : ''}"><span>${d}</span><i>${dots}</i></button>`;
+  }
+  const monthKey = y + '-' + pad(m + 1);
+  const shown = S.topics.filter((t) => t.due && (calSel ? t.due === calSel : t.due.slice(0, 7) === monthKey)).sort((a, b) => a.due.localeCompare(b.due));
+  const items = shown.map((t) => {
+    const st = calState(t), dd = new Date(t.due + 'T00:00:00');
+    return `<button class="cal-item" data-go="${esc(t.id)}"><div class="dt"><b>${dd.getDate()}</b><small>${esc(dd.toLocaleDateString(T('locale'), { month: 'short' }))}</small></div>
+      <div class="tt">${esc(t.title)}<small>${esc(T('who') + T(AUD[t.audience] || 'audAll'))}</small></div><span class="pill ${st.pill}">${esc(st.txt)}</span></button>`;
+  }).join('');
+  $('#calView').innerHTML = `<div class="cal-h"><button data-mv="-1" aria-label="${esc(T('prevM'))}">‹</button><b>${esc(calMonth.toLocaleDateString(T('locale'), { month: 'long', year: 'numeric' }))}</b><button data-mv="1" aria-label="${esc(T('nextM'))}">›</button></div>
+    <div class="cal">${wd.map((w) => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
+    <div class="cal-legend"><span><b style="background:var(--red)"></b>${esc(T('lgNot'))}</span><span><b style="background:var(--green)"></b>${esc(T('lgSent'))}</span><span><b style="background:#B9AA9A"></b>${esc(T('lgOther'))}</span></div>
+    <div class="cal-list"><div class="row" style="justify-content:space-between"><h3>${esc(calSel ? T('calDay') : T('calMonth'))}</h3>${calSel ? `<button class="chip" data-all>${esc(T('calAll'))}</button>` : ''}</div>
+    ${items || `<div class="empty" style="padding:16px">${esc(calSel ? T('calDayNone') : T('calNone'))}</div>`}</div>`;
+}
+$('#calView').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mv) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + Number(b.dataset.mv), 1); calSel = null; return renderCal(); }
+  if (b.dataset.day) { calSel = calSel === b.dataset.day ? null : b.dataset.day; return renderCal(); }
+  if (b.hasAttribute('data-all')) { calSel = null; return renderCal(); }
+  if (b.dataset.go) goTopic(b.dataset.go);
+});
+
+/* ── notifications ── */
+let N = { items: [], unread: 0 }, notifTimer = null;
+const NICON = { topic: ['📌', 'var(--goldSoft)'], due: ['⏰', '#FFE9C7'], late: ['⚠️', 'var(--redSoft)'], comment: ['💬', '#E3ECF8'], like: ['❤️', 'var(--redSoft)'], post: ['📥', '#DDF0E5'] };
+const NKEY = { topic: 'nTopic', due: 'nDue', late: 'nLate', comment: 'nComment', like: 'nLike', post: 'nPost' };
+async function loadNotifs() {
+  if (!S.token) return;
+  try { N = await run('notifications', S.token); renderBell(); if (!$('#notifSheet').classList.contains('hide')) renderNotifs(); } catch (e) {}
+}
+function renderBell() {
+  const b = $('#bellBadge'); b.textContent = N.unread > 9 ? '9+' : N.unread; b.classList.toggle('hide', !N.unread);
+  $('#bellBtn').setAttribute('aria-label', T('notif') + (N.unread ? ' (' + N.unread + ')' : ''));
+}
+function renderNotifs() {
+  $('#notifList').innerHTML = N.items.length ? N.items.map((n, i) => {
+    const ic = NICON[n.kind] || ['🔔', 'var(--bg)'];
+    const safe = { topic: esc(n.topic), who: esc(n.who), text: esc(n.text), due: n.due };
+    return `<button class="ntf${n.unread ? ' new' : ''}" data-n="${i}"><span class="ic" style="background:${ic[1]}" aria-hidden="true">${ic[0]}</span><span class="tx">${T(NKEY[n.kind] || 'nTopic')(safe)}<small>${esc(when(n.time))}</small></span>${n.unread ? '<span class="nd" aria-hidden="true"></span>' : ''}</button>`;
+  }).join('') : `<div class="empty">${esc(T('notifEmpty'))}</div>`;
+}
+$('#bellBtn').addEventListener('click', () => {
+  renderNotifs(); openSheet('#notifSheet');
+  if (N.unread) run('markSeen', S.token).then(() => { N.unread = 0; renderBell(); }).catch(() => {});
+  loadNotifs();
+});
+$('#nClose').addEventListener('click', () => { N.items.forEach((n) => { n.unread = false; }); closeAll(); });
+$('#notifList').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const n = N.items[Number(b.dataset.n)]; N.items.forEach((x) => { x.unread = false; });
+  closeAll(); if (n && n.topicId) goTopic(n.topicId);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.user) loadNotifs(); });
+document.querySelector('.nav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+
+async function loadRoster() {
+  const t = topic(); const box = $('#rosterView');
+  if (!t) { box.innerHTML = `<div class="empty">${esc(T('noTopics'))}</div>`; return; }
+  box.innerHTML = `<div class="empty">${esc(T('loading'))}</div>`;
+  try {
+    const list = await run('roster', S.token, t.id);
+    const order = { missing: 0, pending: 1, checked: 2 };
+    const label = { missing: T('rMissing'), pending: T('rPending'), checked: T('rChecked') };
+    const color = { missing: 'border:2px dashed #B3261E', pending: 'background:#E0A82E', checked: 'background:#2F7D5B' };
+    const n = (k) => list.filter((x) => x.state === k).length;
+    list.sort((a, b) => order[a.state] - order[b.state] || a.name.localeCompare(b.name, 'th'));
+    box.innerHTML = `<h2 style="margin:0 0 4px;font-size:20px;font-weight:500">${esc(t.title)}</h2>
+      <div style="color:var(--muted);font-size:14px;margin-bottom:8px">${esc(T('rSum')(n('missing'), n('pending'), n('checked'), list.length))}</div>
+      ${list.map((x) => `<div class="ros"><span class="dot" style="${color[x.state]}"></span><span>${esc(x.name)} <small style="color:var(--muted)">${esc(x.id)}</small></span><span style="font-size:13px;color:${x.state === 'missing' ? 'var(--red)' : 'var(--muted)'}">${esc(label[x.state])}</span></div>`).join('')}`;
+  } catch (e) { box.innerHTML = `<div class="empty">${esc(T('loadFail'))}</div>`; }
+}
+
+/* ── sheets ── */
+function openSheet(sel) { $(sel).classList.remove('hide'); const f = $(sel).querySelector('input,textarea'); if (f) f.focus(); }
+function closeAll() { ['#composer', '#topicForm', '#lightbox', '#notifSheet'].forEach((s) => $(s).classList.add('hide')); }
+$('#cClose').addEventListener('click', () => { if (!uploading) closeAll(); });
+$('#tClose').addEventListener('click', closeAll);
+
+$('#tSave').addEventListener('click', async () => {
+  const data = { title: $('#tName').value, desc: $('#tDesc').value, due: $('#tDue').value, audience: $('#tAud').value };
+  $('#tSave').disabled = true; $('#tErr').textContent = '';
+  try { S.topicId = await run('createTopic', S.token, data); store.set('topic', S.topicId); closeAll(); ['#tName', '#tDesc', '#tDue'].forEach((s) => $(s).value = ''); await refreshTopics(); loadFeed(); toast(T('opened')); }
+  catch (e) { $('#tErr').textContent = msg(e.message); }
+  finally { $('#tSave').disabled = false; }
+});
+
+/* ── composer + upload ── */
+let picked = [], uploading = false;
+function openComposer() { const t = topic(); $('#cTopic').textContent = T('topicIs') + t.title; $('#cErr').textContent = ''; renderPicked(); openSheet('#composer'); }
+$('#cFiles').addEventListener('change', (e) => { for (const f of e.target.files) picked.push({ file: f, pct: 0, id: null, err: '' }); e.target.value = ''; renderPicked(); });
+function renderPicked() {
+  $('#cList').innerHTML = picked.map((p, i) => `<div class="up"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.file.name)} <span style="color:var(--muted)">${fmtSize(p.file.size)}</span></span>
+    ${uploading ? `<span>${p.err ? `<span style="color:var(--red)">${esc(T('upErr'))}</span>` : p.id ? esc(T('upDone')) : p.pct + '%'}</span>` : `<button class="chip" data-rm="${i}">${esc(T('remove'))}</button>`}</div>
+    <div class="bar"><i style="width:${p.id ? 100 : p.pct}%"></i></div></div>`).join('');
+}
+$('#cList').addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b && !uploading) { picked.splice(Number(b.dataset.rm), 1); renderPicked(); } });
+
+let onProg = null;
+function putChunk(url, blob, start, total) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest(); x.open('PUT', url);
+    if (total > 0) x.setRequestHeader('Content-Range', `bytes ${start}-${start + blob.size - 1}/${total}`);
+    x.upload.onprogress = (ev) => onProg && onProg(start + ev.loaded);
+    x.onload = () => res(x); x.onerror = () => rej(new Error('NET')); x.send(blob);
+  });
+}
+async function uploadOne(p, topicId) {
+  const f = p.file; const CH = 8 * 1024 * 1024;
+  onProg = (n) => { p.pct = Math.min(99, Math.round(n / Math.max(f.size, 1) * 100)); renderPicked(); };
+  try {
+    const url = await run('startUpload', S.token, topicId, f.name, f.type || 'application/octet-stream', f.size, location.origin);
+    if (f.size === 0) { const x = await putChunk(url, f, 0, 0); return JSON.parse(x.responseText).id; }
+    let off = 0;
+    while (off < f.size) {
+      const end = Math.min(off + CH, f.size);
+      const x = await putChunk(url, f.slice(off, end), off, f.size);
+      if (x.status === 308) { off = end; continue; }
+      if (x.status === 200 || x.status === 201) return JSON.parse(x.responseText).id;
+      throw new Error('HTTP ' + x.status);
+    }
+  } catch (err) {
+    if (f.size > 25 * 1024 * 1024) throw new Error(T('bigFail') + f.name);
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+    p.pct = 50; renderPicked();
+    const meta = await run('uploadSmall', S.token, topicId, f.name, f.type || 'application/octet-stream', b64);
+    return meta.id;
+  }
+}
+$('#cSend').addEventListener('click', async () => {
+  const t = topic(); const text = $('#cText').value.trim();
+  const blank = isBlank(text);
+  if (blank && !picked.length) { $('#cErr').textContent = T('needContent'); return; }
+  uploading = true; $('#cSend').disabled = true; $('#cErr').textContent = ''; renderPicked();
+  try {
+    for (const p of picked) if (!p.id) { try { p.id = await uploadOne(p, t.id); } catch (e) { p.err = e.message; throw e; } renderPicked(); }
+    await run('createPost', S.token, t.id, blank ? '' : text, picked.map((p) => p.id));
+    picked = []; $('#cText').value = T('template');
+    uploading = false; closeAll(); toast(T('sent')); await refreshTopics(); loadFeed();
+  } catch (e) { $('#cErr').textContent = msg(e && e.message) || T('sendFail'); }
+  finally { uploading = false; $('#cSend').disabled = false; renderPicked(); }
+});
+
+/* ── go ── */
+$('#hdrLogo').src = $('#loginView img').src;
+applyLang();
+if (S.token) start().catch(() => toLogin('')); else toLogin('');
+}
+</script>
+</body>
+</html>
