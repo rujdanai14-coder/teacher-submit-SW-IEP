@@ -217,6 +217,8 @@ textarea.field{min-height:140px;resize:vertical}
     <div class="row" style="justify-content:space-between"><h2 id="tTitle" data-t="tTitle">หัวข้องานใหม่</h2><button class="btn ghost" id="tClose" data-t="close">ปิด</button></div>
     <label for="tName" data-t="tName">ชื่อหัวข้อ</label><input id="tName" class="field" placeholder="เช่น ข้อมูลนักเรียนกลุ่มพิเศษ" data-tph="tNamePh">
     <label for="tDesc" data-t="tDesc">รายละเอียดสิ่งที่ต้องส่ง</label><textarea id="tDesc" class="field" style="min-height:100px"></textarea>
+    <label for="tLink" data-t="tLink">ลิงก์ Google Drive ให้ครูแนบงาน (ถ้ามี)</label><input id="tLink" type="url" class="field" placeholder="https://drive.google.com/...">
+    <small style="color:var(--muted);margin-top:-6px" data-t="tLinkHint">ใส่ลิงก์แล้ว ครูจะเห็นปุ่ม “เปิด Google Drive” และปุ่ม “✓ ส่งเสร็จแล้ว” แทนการแนบไฟล์ในเว็บ</small>
     <label for="tDue" data-t="tDue">กำหนดส่ง</label><input id="tDue" type="date" class="field">
     <label for="tAud" data-t="tAud">ผู้ที่ต้องส่ง</label>
     <select id="tAud" class="field"><option value="ทุกคน" data-t="audAll">ทุกคน</option><option value="ครูไทย" data-t="audTH">ครูไทย</option><option value="ครูต่างชาติ" data-t="audFR">ครูต่างชาติ</option><option value="people" data-t="audPeople">เลือกรายบุคคล</option><option value="groups" data-t="audGroups">งานกลุ่ม (ส่งชิ้นเดียวนับทั้งกลุ่ม)</option></select>
@@ -250,7 +252,7 @@ const L = {
     connErr: 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง', loginFail: 'เข้าสู่ระบบไม่สำเร็จ', expired: 'หมดเวลาเข้าระบบ กรุณาเข้าสู่ระบบใหม่',
     navFeed: 'ฟีด', navRoster: 'ใครยังไม่ส่ง', navMine: 'งานของฉัน', navOut: 'ออก', admin: ' · แอดมิน',
     newTopic: 'หัวข้อใหม่', closedTag: ' (ปิดแล้ว)', noTopics: 'ยังไม่มีหัวข้องาน', noTopicsAdmin: 'ยังไม่มีหัวข้องาน กด + หัวข้อใหม่ เพื่อเริ่ม',
-    closedPill: 'ปิดรับงานแล้ว', sendMore: '+ ส่งเพิ่ม', postWork: '+ โพสต์งาน', youSent: 'คุณส่งแล้ว ✓', closeTopic: 'ปิดรับงาน', reopen: 'เปิดรับอีกครั้ง',
+    closedPill: 'ปิดรับงานแล้ว', sendMore: '+ ส่งเพิ่ม', postWork: '+ โพสต์งาน', youSent: 'คุณส่งแล้ว ✓', openDrive: '📂 เปิด Google Drive', markDone: '✓ กดเมื่อแนบงานเสร็จแล้ว', doneMark: '✓ ส่งเสร็จแล้ว', undoDone: 'ยกเลิก', doneSaved: 'บันทึกแล้ว: ส่งเสร็จแล้ว ✓', doneUndone: 'ยกเลิกแล้ว', donePost: '✅ แนบงานใน Google Drive แล้ว', tLink: 'ลิงก์ Google Drive ให้ครูแนบงาน (ถ้ามี)', tLinkHint: 'ใส่ลิงก์แล้ว ครูจะเห็นปุ่ม “เปิด Google Drive” และปุ่ม “✓ ส่งเสร็จแล้ว” แทนการแนบไฟล์ในเว็บ', linkStep: 'ขั้นตอน: 1) เปิด Google Drive แล้วแนบไฟล์  2) กลับมากดปุ่มสีเขียว', closeTopic: 'ปิดรับงาน', reopen: 'เปิดรับอีกครั้ง',
     who: 'ผู้ที่ต้องส่ง: ', due: 'ส่งภายใน ', noDue: 'ไม่กำหนดวันส่ง', audAll: 'ทุกคน', audTH: 'ครูไทย', audFR: 'ครูต่างชาติ',
     loading: 'กำลังโหลด…', loadFail: 'โหลดไม่สำเร็จ', mineEmpty: 'คุณยังไม่ได้ส่งงาน', feedEmpty: 'ยังไม่มีใครส่งงานในหัวข้อนี้',
     checked: 'ตรวจแล้ว ✓', pending: 'รอตรวจ', likes: ' คนถูกใจ', media: ' รูป/วิดีโอ (ปัดดู)', video: 'วิดีโอ · ', commentPh: 'แสดงความคิดเห็น…', post: 'โพสต์',
@@ -286,7 +288,7 @@ const L = {
     connErr: 'Cannot connect. Please try again.', loginFail: 'Sign-in failed', expired: 'Your session has ended. Please sign in again.',
     navFeed: 'Feed', navRoster: 'Not yet sent', navMine: 'My work', navOut: 'Sign out', admin: ' · Admin',
     newTopic: 'New topic', closedTag: ' (closed)', noTopics: 'No topics yet', noTopicsAdmin: 'No topics yet. Tap + New topic to start.',
-    closedPill: 'Closed for submissions', sendMore: '+ Add more', postWork: '+ Post work', youSent: 'You have sent ✓', closeTopic: 'Close topic', reopen: 'Reopen',
+    closedPill: 'Closed for submissions', sendMore: '+ Add more', postWork: '+ Post work', youSent: 'You have sent ✓', openDrive: '📂 Open Google Drive', markDone: '✓ I have uploaded it', doneMark: '✓ Done', undoDone: 'Undo', doneSaved: 'Saved: marked as done ✓', doneUndone: 'Undone', donePost: '✅ Uploaded to Google Drive', tLink: 'Google Drive link for uploads (optional)', tLinkHint: 'With a link, teachers see “Open Google Drive” and a “✓ Done” button instead of uploading here', linkStep: 'Steps: 1) Open Google Drive and upload  2) Come back and tap the green button', closeTopic: 'Close topic', reopen: 'Reopen',
     who: 'Who submits: ', due: 'Due ', noDue: 'No deadline', audAll: 'Everyone', audTH: 'Thai teachers', audFR: 'Foreign teachers',
     loading: 'Loading…', loadFail: 'Could not load', mineEmpty: 'You have not sent any work yet', feedEmpty: 'Nobody has posted in this topic yet',
     checked: 'Checked ✓', pending: 'Awaiting review', likes: ' likes', media: ' photos/videos (swipe)', video: 'Video · ', commentPh: 'Write a comment…', post: 'Post',
@@ -447,20 +449,30 @@ function whoText(t) {
 function topic() { return S.topics.find((t) => t.id === S.topicId); }
 function renderTopic() {
   const t = topic();
+  const link = t && /^https:\/\/[^\s<>"]+$/.test(t.link || '') ? t.link : '';
   if (!t) { $('#topicCard').innerHTML = `<div class="card empty">${esc(S.user && S.user.role === 'admin' ? T('noTopicsAdmin') : T('noTopics'))}</div>`; return; }
   const action = t.status !== 'open' ? `<span class="pill">${esc(T('closedPill'))}</span>`
     : !t.mustSend ? `<span class="pill" style="background:#EEE6DC;color:var(--muted)">${esc(T('notAssigned'))}</span>`
+    : link ? (t.myDone ? `<span class="pill ok" style="font-size:15px;padding:8px 14px">${esc(T('doneMark'))}</span><button class="btn ghost" id="undoDone">${esc(T('undoDone'))}</button>`
+      : `<button class="btn" id="markDone" style="background:var(--green)">${esc(T('markDone'))}</button>`)
     : `<button class="btn" id="openComposer">${esc(t.iSent ? T('sendMore') : T('postWork'))}</button>`;
+  const drive = link ? `<a class="btn${t.status === 'open' && t.mustSend && !t.myDone ? '' : ' ghost'}" href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">${esc(T('openDrive'))}</a>` : '';
+  const steps = link && t.status === 'open' && t.mustSend && !t.myDone && !t.iSent ? `<p style="color:var(--muted);font-size:14px;margin:8px 0 0">${esc(T('linkStep'))}</p>` : '';
   const admin = S.user.role === 'admin' ? `<button class="btn ghost" id="toggleTopic">${esc(t.status === 'open' ? T('closeTopic') : T('reopen'))}</button>` : '';
   $('#topicCard').innerHTML = `<div class="card topic">
     <div class="meta">${esc(whoText(t))} · ${esc(t.due ? T('due') + dueText(t.due) : T('noDue'))}</div>
     <h1>${esc(t.title)}</h1>${t.desc ? `<p>${esc(t.desc)}</p>` : ''}${t.hidden ? `<p style="color:var(--muted);font-size:14px">🔒 ${esc(T('hiddenNote'))}</p>` : ''}
     ${t.myGroup ? `<div class="pill" style="display:inline-block;margin-top:8px;white-space:normal;background:#E3ECF8;color:#1E4C8A">${esc(T('myGroup') + t.myGroup.name + ' · ' + t.myGroup.members.join(', '))}</div>` : ''}
-    <div class="row" style="margin-top:12px">${action}${t.iSent ? `<span class="pill ok">${esc(t.myGroup ? T('groupSent') : T('youSent'))}</span>` : ''}${t.due && t.status === 'open' && t.mustSend ? `<button class="btn ghost" id="icsBtn">${esc(T('addCal'))}</button>` : ''}${admin}</div></div>`;
+    ${steps}<div class="row" style="margin-top:12px">${drive}${action}${t.iSent && !(link && t.myDone) ? `<span class="pill ok">${esc(t.myGroup ? T('groupSent') : T('youSent'))}</span>` : ''}${t.due && t.status === 'open' && t.mustSend ? `<button class="btn ghost" id="icsBtn">${esc(T('addCal'))}</button>` : ''}${admin}</div></div>`;
 }
 $('#topicCard').addEventListener('click', async (e) => {
   if (e.target.id === 'openComposer') openComposer();
   if (e.target.id === 'icsBtn') downloadIcs(topic());
+  if (e.target.id === 'markDone' || e.target.id === 'undoDone') {
+    const done = e.target.id === 'markDone'; e.target.disabled = true;
+    try { await run(done ? 'markDone' : 'unmarkDone', S.token, topic().id); toast(T(done ? 'doneSaved' : 'doneUndone')); await refreshTopics(); loadFeed(); }
+    catch (err) { toast(msg(err.message)); e.target.disabled = false; }
+  }
   if (e.target.id === 'toggleTopic') {
     const t = topic(); e.target.disabled = true;
     try { await run('setTopicStatus', S.token, t.id, t.status === 'open' ? 'closed' : 'open'); await refreshTopics(); } catch (err) { toast(msg(err.message)); }
@@ -495,6 +507,7 @@ function postHtml(p) {
     ${gallery}
     <div class="body">
       <div class="row" style="gap:2px"><button class="like" data-like aria-pressed="${p.liked}" aria-label="like">${heart}</button><span style="font-weight:500">${p.likes}${esc(T('likes'))}</span></div>
+      ${p.kind === 'done' ? `<div class="text" style="font-weight:500;color:var(--green)">${esc(T('donePost'))}</div>` : ''}
       ${p.text ? `<div class="text">${esc(p.text)}</div>` : ''}
       ${files}
       ${comments}
@@ -791,11 +804,11 @@ $('#tClose').addEventListener('click', closeAll);
 
 $('#tSave').addEventListener('click', async () => {
   const mode = $('#tAud').value;
-  const data = { title: $('#tName').value, desc: $('#tDesc').value, due: $('#tDue').value, audience: mode === 'people' || mode === 'groups' ? '' : mode };
+  const data = { title: $('#tName').value, desc: $('#tDesc').value, link: $('#tLink').value.trim(), due: $('#tDue').value, audience: mode === 'people' || mode === 'groups' ? '' : mode };
   if (mode === 'people') data.assign = { mode: 'people', ids: [...A.people] };
   if (mode === 'groups') data.assign = { mode: 'groups', groups: A.groups.map((g) => ({ name: g.name, ids: [...g.ids] })) };
   $('#tSave').disabled = true; $('#tErr').textContent = '';
-  try { S.topicId = await run('createTopic', S.token, data); store.set('topic', S.topicId); closeAll(); ['#tName', '#tDesc', '#tDue'].forEach((s) => $(s).value = ''); $('#tAud').value = 'ทุกคน'; A.people.clear(); A.groups = []; renderAssign(); await refreshTopics(); loadFeed(); toast(T('opened')); }
+  try { S.topicId = await run('createTopic', S.token, data); store.set('topic', S.topicId); closeAll(); ['#tName', '#tDesc', '#tDue', '#tLink'].forEach((s) => $(s).value = ''); $('#tAud').value = 'ทุกคน'; A.people.clear(); A.groups = []; renderAssign(); await refreshTopics(); loadFeed(); toast(T('opened')); }
   catch (e) { $('#tErr').textContent = msg(e.message); }
   finally { $('#tSave').disabled = false; }
 });
